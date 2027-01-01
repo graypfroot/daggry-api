@@ -41,7 +41,7 @@ full mods you can copy are in [examples](../examples).
 
 - minecraft java edition 26.4.1, no other version
 - your own singleplayer worlds. multiplayer and dedicated servers aren't tested
-- fabric, forge and neoforge mods don't run on it
+- fabric, forge and neoforge mods don't run on it. for fabric mods there's [dagbric](https://github.com/graypfroot/dagbric)
 
 ## what it can't do yet
 

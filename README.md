@@ -17,6 +17,8 @@ class LuckyDirt {
 }
 ```
 
+**Looking for compatibility with fabric mods?** check out [dagbric](https://github.com/graypfroot/dagbric).
+
 items, blocks, recipes, commands, keys, teleporting and saving data work. java edition 26.4.1 and singleplayer only for now. it's early, stuff will change.
 
 - [docs](docs/README.md), start here

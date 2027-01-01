@@ -12,7 +12,7 @@
 
 ## my mod does nothing
 
-1. is the loader running? the output log should have a line like `[daggry] 3 mods, ready in 900 ms`. if not, check the `-javaagent` bit in the [install steps](getting-started.md#install-it)
+1. is the loader running? the output log should have a line like `[daggry] 3 mods, ready in 900 ms`. if not, check the `-javaagent` bit in the [install steps](getting-started.md#install-it-by-hand)
 2. is the file directly in `mods`, and does it end in `.java`? windows likes to hide that it's really `Hello.java.txt`
 3. is it the `mods` folder of the right game directory?
 4. is there an error button on the title screen?
