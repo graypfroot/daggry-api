@@ -35,18 +35,23 @@
 
 `ruby broke when ruby:ruby was used, turned it off` means the code threw an error. the lines under it say which line and what was wrong.
 
+that's in singleplayer. [on a server](multiplayer.md#errors-on-a-server) it stays on.
+
 its items and blocks stay, so nothing in the world is lost. only the code stops. fix it and save, it's back on. until then it's also listed on the title screen.
 
 the usual ones:
 
 | message | fix |
 |-|-|
-| `no item called minecraft:ruby` | you wrote `"ruby"` for your own item. use the variable or `"your-mod:ruby"` |
+| `no item called ruby` or `minecraft:ruby` | you wrote `"ruby"` for your own item. use the variable or `"your-mod:ruby"` |
 | `data() only works while a world is open` | you used it in `load` or `onStart` |
 | `that only works while a world is open` | same, with `game.world()`, `game.players()`, `game.tell()` or `game.run()` |
 | `count wasn't given` | give a default: `e.number("count", 1)` |
-| `/roll has no value called side` | a typo, the name has to match the one in the command |
+| `/roll [sides:2-1000] has no value called side` | a typo, the name has to match the one in the command |
 | `saved value coins isn't a number` | you saved it as something else before. `remove` it or pick a new name |
+| `only works in client code`, `only works in server code` | see [two copies](messages.md#two-copies) |
+| `can't send "...", there's no client.onReceive for it` or `game.onReceive` | the name in `send` has to match the one in `onReceive` |
+| `maybe they have another version`, `maybe it has another version` | that player's file isn't the same as the server's |
 | `no world called ...` | use `overworld`, `the_nether` or `the_end` |
 | `NullPointerException` | something was `null`. often a `place("home", null)` that wasn't saved yet |
 
@@ -58,7 +63,18 @@ the usual ones:
 | a recipe is missing | the log says `skipped the recipe for ...` and which name is wrong |
 | a command is missing | `skipped /...` in the log, something else has that name |
 | a block drops nothing | it needs a better tool, see [tools](blocks.md#tools) |
-| the key does nothing | look in controls if it's bound, and it only works in your own worlds |
+| the key does nothing | look in controls if it's bound, and on a server if it has the mod |
+
+## a server
+
+| message | fix |
+|-|-|
+| `a server needs a jdk and not a jre` | install a jdk, java 25 for minecraft 26.4.1 |
+| `this server needs these in your mods folder` | [get those files](multiplayer.md#who-needs-what) from whoever runs the server |
+| `yours is another version` | your file has other items or blocks than the server's |
+| `this server has another version of ...` | you can play, but pictures or stack sizes may be wrong |
+| `this server needs the newest daggry-loader or dagbric` | you joined without one, or the server is behind [a proxy](multiplayer.md#proxies) |
+| `you have a lot more or a lot fewer blocks` | take out mods the server doesn't have |
 
 ## minecraft crashed
 

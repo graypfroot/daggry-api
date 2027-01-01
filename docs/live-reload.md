@@ -1,6 +1,8 @@
 # live reload
 
-save a mod file while the game runs and the new code is in after about a second. you don't have to do anything, it's always on.
+save a mod file while the game runs and the new code is in after about a second. you don't have to do anything.
+
+that's for when you're alone in your world. with other people in it, or on a server, you [load it with `/daggry reload`](multiplayer.md#changing-mods-while-people-play).
 
 in a world, the chat tells you how it went. on the title screen, errors show up behind a button in the top left corner.
 

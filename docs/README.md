@@ -32,6 +32,9 @@ that's a whole mod.
 | [commands](commands.md) | your own `/commands` with values |
 | [keys](keys.md) | key binds |
 | [players and saving](players-and-saving.md) | messages, giving items, teleporting, keeping data |
+| [looking, moving and hiding](moving.md) | what someone looks at, moving them, walking mobs, vanish |
+| [multiplayer](multiplayer.md) | running a server, who needs which mods, lag |
+| [messages](messages.md) | code in the player's game, sending things back and forth, packets |
 | [live reload](live-reload.md) | what changes while the game runs and what needs a restart |
 | [when something breaks](troubleshooting.md) | error messages, crashes, missing mods |
 | [reference](reference.md) | every method on one page |
@@ -41,7 +44,7 @@ full mods you can copy are in [examples](../examples).
 ## what works right now
 
 - minecraft java edition 26.4.1. with [dagbric](https://github.com/graypfroot/dagbric) also 1.21.1 and 1.20.1, with [a few differences](https://github.com/graypfroot/dagbric#older-versions)
-- your own singleplayer worlds. multiplayer and dedicated servers aren't tested
+- singleplayer, lan worlds and [servers](multiplayer.md)
 - fabric, forge and neoforge mods don't run on it. for fabric mods there's [dagbric](https://github.com/graypfroot/dagbric)
 
 ## what it can't do yet

@@ -7,6 +7,8 @@ public interface World {
 
     Block block(Place place);
 
+    Look look(Place from, double distance);
+
     void set(Place place, String block);
 
     void mine(Place place);

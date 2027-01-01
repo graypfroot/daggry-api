@@ -16,7 +16,17 @@ public interface Game {
 
     Key key(String id, String key, Consumer<KeyUse> run);
 
+    Client client();
+
+    void onReceive(String message, Consumer<Message> run);
+
+    void onPacket(String name, Consumer<Packet> run);
+
     void onStart(Runnable run);
+
+    void onOpen(Runnable run);
+
+    void onClose(Runnable run);
 
     void onBlockBreak(Consumer<BlockBreak> run);
 
@@ -31,6 +41,10 @@ public interface Game {
     void onMobHit(Consumer<MobHit> run);
 
     void onMobClick(Consumer<MobClick> run);
+
+    void onPlayerClick(Consumer<PlayerClick> run);
+
+    void onPlayerMove(Consumer<PlayerMove> run);
 
     void onPlayerHurt(Consumer<PlayerHurt> run);
 
@@ -54,11 +68,17 @@ public interface Game {
 
     List<Player> players();
 
+    Player player(String nameOrUuid);
+
     void tell(String text);
+
+    void send(String message, Object... values);
 
     void run(String command);
 
     Data data();
+
+    Data data(String uuid);
 
     void log(String text);
 

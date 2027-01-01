@@ -1,5 +1,7 @@
 package daggry.api;
 
+import java.util.List;
+
 public interface Living {
     String name();
 
@@ -7,9 +9,35 @@ public interface Living {
 
     Place place();
 
+    Place eyes();
+
+    Look look(double distance);
+
     void teleport(Place place);
 
+    boolean move(double x, double y, double z);
+
     void push(double x, double y, double z);
+
+    double speed();
+
+    boolean grounded();
+
+    boolean fits(Place place);
+
+    Place predict(double seconds);
+
+    List<Player> seenBy();
+
+    void hide();
+
+    void show();
+
+    boolean hidden();
+
+    void hideFrom(Player player);
+
+    void showTo(Player player);
 
     double health();
 

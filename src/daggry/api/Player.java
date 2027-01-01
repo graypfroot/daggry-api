@@ -1,6 +1,22 @@
 package daggry.api;
 
 public interface Player extends Living {
+    String uuid();
+
+    boolean online();
+
+    boolean canCheat();
+
+    void kick(String why);
+
+    boolean canSend();
+
+    void send(String message, Object... values);
+
+    int ping();
+
+    Place saw(Living other);
+
     void tell(String text);
 
     void hint(String text);

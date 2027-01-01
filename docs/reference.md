@@ -2,7 +2,7 @@
 
 every method there is. `Thing` means an item or block from your mod, so you can pass the variable instead of a name.
 
-only inside `load`: making items, blocks, recipes, commands and keys, and changing their settings.
+only inside `load`: making items, blocks, recipes, commands and keys, and changing their settings. also `onReceive`, `onPacket` and `client.onTick`.
 
 ## Mod
 
@@ -21,7 +21,12 @@ what `load` gives you.
 | `void smelt(String or Thing from, String or Thing to)` | furnace recipe |
 | `Command command(String words, run)` | makes a command, `run` gets a `CommandUse` |
 | `Key key(String id, String key, run)` | makes a key bind, `run` gets a `KeyUse` |
-| `void onStart(run)` | when the game is done loading, and after every live reload |
+| `Client client()` | the part that runs in the player's game, see [messages](messages.md) |
+| `void onReceive(String message, run)` | when a player's game sends that message, `run` gets a `Message` |
+| `void onPacket(String name, run)` | `run` gets a `Packet` |
+| `void onStart(run)` | when the game is done loading, and after every reload |
+| `void onOpen(run)` | when a world was opened, and after a reload while one is open |
+| `void onClose(run)` | before a world closes |
 | `void onBlockBreak(run)` | when a player mines a block, `run` gets a `BlockBreak` |
 | `void onBlockPlace(run)` | `run` gets a `BlockPlace` |
 | `void onBlockClick(run)` | `run` gets a `BlockClick` |
@@ -29,6 +34,8 @@ what `load` gives you.
 | `void onMobDeath(run)` | `run` gets a `MobDeath` |
 | `void onMobHit(run)` | `run` gets a `MobHit` |
 | `void onMobClick(run)` | `run` gets a `MobClick` |
+| `void onPlayerClick(run)` | `run` gets a `PlayerClick` |
+| `void onPlayerMove(run)` | `run` gets a `PlayerMove` |
 | `void onPlayerHurt(run)` | `run` gets a `PlayerHurt` |
 | `void onPlayerDeath(run)` | `run` gets a `PlayerDeath` |
 | `void onJoin(run)` | `run` gets a `PlayerEvent` |
@@ -40,9 +47,12 @@ what `load` gives you.
 | `Task every(double seconds, run)` | runs again and again |
 | `World world(String name)` | a world by name, only while one is open |
 | `List<Player> players()` | everyone who's playing, only while a world is open |
+| `Player player(String nameOrUuid)` | that player, or `null` if they aren't here |
 | `void tell(String text)` | a chat message to everyone, only while a world is open |
+| `void send(String message, values...)` | a message to everyone's game |
 | `void run(String command)` | runs a command as the server, only while a world is open |
 | `Data data()` | saved data for the world, only while one is open |
+| `Data data(String uuid)` | saved data for a player, also if they're not here |
 | `void log(String text)` | writes to the log |
 
 ## Thing
@@ -168,12 +178,30 @@ has everything from `Block`, plus:
 | `Player player()` | the player |
 | `void cancel()` | stops it |
 
+## PlayerClick
+
+| method | |
+|-|-|
+| `Player player()` | who clicked |
+| `Player other()` | who got clicked |
+| `void cancel()` | stops it |
+
+## PlayerMove
+
+| method | |
+|-|-|
+| `Player player()` | the player |
+| `Place from()` | where they were |
+| `Place to()` | where they are now |
+| `void cancel()` | puts them back |
+
 ## PlayerHurt
 
 | method | |
 |-|-|
 | `Player player()` | the player |
-| `Mob mob()` | who did it, or `null` |
+| `Mob mob()` | the mob that did it, or `null` |
+| `Player by()` | the player who did it, or `null` |
 | `String cause()` | minecraft's short name, like `fall` |
 | `double damage()` | before armor |
 | `void damage(double damage)` | changes it |
@@ -184,7 +212,8 @@ has everything from `Block`, plus:
 | method | |
 |-|-|
 | `Player player()` | the player |
-| `Mob mob()` | who did it, or `null` |
+| `Mob mob()` | the mob that did it, or `null` |
+| `Player by()` | the player who did it, or `null` |
 | `String cause()` | minecraft's short name, like `fall` |
 
 ## PlayerEvent
@@ -246,12 +275,68 @@ types for values: `word`, `text`, `number`, `decimal`, `player`, `item`, or a ra
 | method | |
 |-|-|
 | `Key name(String name)` | the name in the controls screen |
+| `Key cheats()` | only for players who can use cheats |
 
 ## KeyUse
 
 | method | |
 |-|-|
 | `Player player()` | who pressed it |
+
+## Client
+
+from `game.client()`. only works in client code, see [messages](messages.md).
+
+| method | |
+|-|-|
+| `void onReceive(String message, run)` | when the server sends that message, `run` gets a `ClientMessage` |
+| `void onTick(run)` | 20 times a second while in a world |
+| `void send(String message, values...)` | a message to the server |
+| `boolean canSend()` | if the server has this mod |
+| `String name()` | the player's name |
+| `Place place()` | where they are |
+| `int ping()` | in milliseconds |
+| `void tell(String text)` | a chat message |
+| `void hint(String text)` | short text above the hotbar |
+| `void title(String text)` | big text |
+| `void title(String big, String small)` | big text with small text under it |
+| `void sound(String sound)` | a sound |
+
+## Message and ClientMessage
+
+| method | |
+|-|-|
+| `Player player()` | who sent it, only in `Message` |
+| `boolean has(String name)` | if an optional value was sent |
+| `String text(String name)` | a `word`, `text` or `item` value |
+| `int number(String name)` | a `number` or range value |
+| `double decimal(String name)` | a `decimal`, `number` or range value |
+| `boolean yes(String name)` | a `yes` value |
+| `Place place(String name)` | a `place` value |
+| `Player player(String name)` | a `player` value, only in `Message`. use `text` for the name in a `ClientMessage` |
+| all of them with a second value | the second one is used if it wasn't sent |
+
+## Packet
+
+has `id` and `is` from `Thing`, plus:
+
+| method | |
+|-|-|
+| `Player player()` | whose connection it is |
+| `boolean fromPlayer()` | if the player sent it |
+| `Object raw()` | minecraft's own object |
+| `void cancel()` | it doesn't arrive |
+
+## Look
+
+| method | |
+|-|-|
+| `Place hit()` | the exact spot, or the end if there was nothing |
+| `Place place()` | where the block, mob or player is |
+| `Block block()` | the block, or air |
+| `Living living()` | the mob or player, or `null` |
+| `Mob mob()` | the mob, or `null` |
+| `Player player()` | the player, or `null` |
 
 ## Living
 
@@ -264,6 +349,19 @@ players and mobs both have all of this.
 | `Place place()` | where they are and where they look |
 | `void teleport(Place place)` | sends them there, also to another world |
 | `void push(double x, double y, double z)` | a push |
+| `boolean move(double x, double y, double z)` | a step that stops at walls, `false` if it did |
+| `Place eyes()` | where their eyes are and where they look |
+| `Look look(double distance)` | what they look at, up to 128 blocks |
+| `double speed()` | blocks a second |
+| `boolean grounded()` | if they stand on something |
+| `boolean fits(Place place)` | if they fit there |
+| `Place predict(double seconds)` | where they'll be, up to 5 seconds |
+| `List<Player> seenBy()` | who has them on their screen |
+| `void hide()` | hides them from everyone |
+| `void show()` | shows them again |
+| `boolean hidden()` | if this mod hides them from everyone |
+| `void hideFrom(Player player)` | hides them from one player |
+| `void showTo(Player player)` | shows them to one player |
 | `double health()` | 2 is one heart |
 | `void health(double health)` | sets it |
 | `double maxHealth()` | the most they can have |
@@ -284,6 +382,8 @@ has everything from `Living` and `Thing`, plus:
 |-|-|
 | `void name(String name)` | gives it a name tag |
 | `void remove()` | gone without dying |
+| `boolean walkTo(Place place)` | walks there, `false` if it can't get there |
+| `boolean walkTo(Place place, double speed)` | 1 is its normal speed |
 
 ## Player
 
@@ -291,6 +391,14 @@ has everything from `Living`, plus:
 
 | method | |
 |-|-|
+| `String uuid()` | an id that never changes |
+| `boolean online()` | if they're still here |
+| `boolean canCheat()` | if they can use cheats |
+| `void kick(String why)` | throws them out, an error if it's their own world |
+| `int ping()` | in milliseconds |
+| `Place saw(Living other)` | where the other one was on their screen |
+| `boolean canSend()` | if they have this mod |
+| `void send(String message, values...)` | a message to their game |
 | `void tell(String text)` | a chat message only they see |
 | `void hint(String text)` | short text above the hotbar |
 | `void title(String text)` | big text |
@@ -318,6 +426,7 @@ has everything from `Living`, plus:
 |-|-|
 | `String name()` | like `minecraft:overworld` |
 | `Block block(Place place)` | the block there |
+| `Look look(Place from, double distance)` | what's in the direction of the place |
 | `void set(Place place, String or Thing block)` | puts a block there |
 | `void mine(Place place)` | breaks it with drops |
 | `Mob spawn(String mob, Place place)` | spawns it |
@@ -344,6 +453,8 @@ has everything from `Living`, plus:
 | `new Place(String world, double x, double y, double z, float yaw, float pitch)` | with a direction |
 | `world()`, `x()`, `y()`, `z()`, `yaw()`, `pitch()` | the parts |
 | `Place move(double x, double y, double z)` | a new place that far away |
+| `Place ahead(double distance)` | a new place in the direction it looks |
+| `double distance(Place other)` | how far apart they are |
 
 ## Data
 

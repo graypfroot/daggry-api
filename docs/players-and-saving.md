@@ -16,6 +16,11 @@ game.command("starter", e -> {
 | | |
 |-|-|
 | `name()` | their name |
+| `uuid()` | an id that stays the same when they change their name |
+| `online()` | if they're still here |
+| `canCheat()` | if they're an operator, or cheats are on |
+| `kick("bye")` | throws them out. an error if it's their own world |
+| `ping()` | how long it takes to them and back, in milliseconds |
 | `tell("hi")` | a chat message only they see |
 | `hint("hi")` | short text above the hotbar |
 | `title("big", "small")` | big text in the middle of the screen |
@@ -32,7 +37,7 @@ game.command("starter", e -> {
 | `teleport(place)` | sends them somewhere |
 | `data()` | things you saved for them |
 
-everything [mobs can do](worlds.md#mobs), like `health`, `hurt`, `effect` and `push`, works on players too. `game.players()` is everyone who's playing, and `game.tell("hi")` tells all of them.
+everything [mobs can do](worlds.md#mobs), like `health`, `hurt`, `effect` and `push`, works on players too. `game.players()` is everyone who's playing, and `game.tell("hi")` tells all of them. `game.player("Steve")` finds one by name or uuid, or gives you `null`.
 
 ```java
 game.command("buy_sword", e -> {
@@ -89,6 +94,7 @@ there are two kinds:
 |-|-|
 | `player.data()` | belongs to one player in one world |
 | `game.data()` | belongs to the whole world |
+| `game.data(uuid)` | the same as `player.data()`, also when they're not online |
 
 every mod has its own, so names can't clash with other mods.
 

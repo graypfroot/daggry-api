@@ -5,5 +5,7 @@ public interface PlayerDeath {
 
     Mob mob();
 
+    Player by();
+
     String cause();
 }

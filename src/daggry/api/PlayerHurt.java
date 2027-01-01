@@ -5,6 +5,8 @@ public interface PlayerHurt {
 
     Mob mob();
 
+    Player by();
+
     String cause();
 
     double damage();

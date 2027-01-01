@@ -78,6 +78,8 @@ mobs and players can do all of this:
 | `clearEffects()` | all of them gone |
 | `push(0, 1, 0)` | a push, 1 up is a decent jump |
 
+there's more on [looking, moving and hiding](moving.md).
+
 only mobs:
 
 | | |

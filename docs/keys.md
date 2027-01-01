@@ -10,6 +10,8 @@ game.key("wave", "h", e -> e.player().tell("you wave at nobody"));
 | `"h"` | the key it starts on |
 | the rest | what happens |
 
+the code runs on the server, so you can give, take and teleport right there. no [message](messages.md) needed.
+
 it shows up in options, controls, key binds, under the name of your mod. players can change it there.
 
 the name there is made from the id. set your own with `name`:
@@ -40,6 +42,7 @@ if the name doesn't exist, the log says so and the key starts out as not bound. 
 - it doesn't run while a screen is open, like the chat or the inventory
 - holding the key down runs it again and again
 - if minecraft or another mod uses the same key, both happen. check the controls screen for a free one
-- it only works in your own worlds. on someone else's server the player gets a message about that
+- on a server it only works if [the server has the mod too](multiplayer.md#who-needs-what). otherwise the player gets a message about that
+- everyone can press it. add `.cheats()` if it's only for people who can use cheats
 - minecraft remembers keys in `options.txt`. if you change the key in your code later, people who already ran the mod keep the old one until they reset it in controls
 - new keys need a restart
