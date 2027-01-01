@@ -39,7 +39,7 @@ full mods you can copy are in [examples](../examples).
 
 ## what works right now
 
-- minecraft java edition 26.4.1. with [dagbric](https://github.com/graypfroot/dagbric) also 1.20.1, with [a few differences](https://github.com/graypfroot/dagbric#1201)
+- minecraft java edition 26.4.1. with [dagbric](https://github.com/graypfroot/dagbric) also 1.21.1 and 1.20.1, with [a few differences](https://github.com/graypfroot/dagbric#older-versions)
 - your own singleplayer worlds. multiplayer and dedicated servers aren't tested
 - fabric, forge and neoforge mods don't run on it. for fabric mods there's [dagbric](https://github.com/graypfroot/dagbric)
 
