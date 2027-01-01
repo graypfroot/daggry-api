@@ -33,6 +33,10 @@ public interface Player extends Living {
 
     Thing holding();
 
+    boolean wearing(String item);
+
+    boolean mine(Place place);
+
     int food();
 
     void food(int food);
@@ -69,6 +73,10 @@ public interface Player extends Living {
 
     default int count(Thing item) {
         return count(item.id());
+    }
+
+    default boolean wearing(Thing item) {
+        return wearing(item.id());
     }
 
     default boolean take(String item) {

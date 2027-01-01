@@ -12,6 +12,10 @@ public interface Game {
 
     void smelt(String from, String to);
 
+    void cook(String from, String to);
+
+    Recipe smith(String item);
+
     Command command(String words, Consumer<CommandUse> run);
 
     Key key(String id, String key, Consumer<KeyUse> run);
@@ -104,5 +108,21 @@ public interface Game {
 
     default void smelt(Thing from, Thing to) {
         smelt(from.id(), to.id());
+    }
+
+    default void cook(Thing from, String to) {
+        cook(from.id(), to);
+    }
+
+    default void cook(String from, Thing to) {
+        cook(from, to.id());
+    }
+
+    default void cook(Thing from, Thing to) {
+        cook(from.id(), to.id());
+    }
+
+    default Recipe smith(Thing item) {
+        return smith(item.id());
     }
 }

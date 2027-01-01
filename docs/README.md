@@ -25,8 +25,10 @@ that's a whole mod.
 |-|-|
 | [getting started](getting-started.md) | installing the loader, your first mod, editor setup |
 | [items](items.md) | new items, pictures, right click |
+| [tools, weapons and armor](tools-and-armor.md) | swords, pickaxes, bows, armor sets, hitting |
+| [food](food.md) | food, drinks, effects |
 | [blocks](blocks.md) | new blocks, tools, drops, light, sounds |
-| [recipes](recipes.md) | crafting table and furnace |
+| [recipes](recipes.md) | crafting table, furnaces, campfire, smithing table |
 | [events](events.md) | when something gets mined, killed, hurt, placed, clicked or said, and timers |
 | [mobs and worlds](worlds.md) | spawning, blocks, explosions, weather, effects |
 | [commands](commands.md) | your own `/commands` with values |
@@ -50,9 +52,9 @@ full mods you can copy are in [examples](../examples).
 ## what it can't do yet
 
 - your own kinds of mobs, screens, ore and world generation, enchantments
-- food, tools, armor or fuel as custom items
+- shields, crossbows, tridents, and things you throw
 - blocks that aren't a full cube (no slabs, stairs, plants)
-- recipes for anything except the crafting table and the furnace
+- recipes for the stonecutter, and taking out minecraft's own recipes
 - mods as `.jar` files, or one mod split over several `.java` files
 
 some of that you can still do by [using minecraft's own code](events.md#using-minecrafts-own-code).

@@ -72,6 +72,8 @@ causes are minecraft's own short names, like `fall`, `lava`, `mob`, `arrow`, `dr
 
 it doesn't run for damage you cause inside these two, so you can't get stuck in a loop.
 
+for one weapon of yours, [onHit](tools-and-armor.md#when-it-hits) is easier. it runs before these.
+
 ## clicks
 
 ```java

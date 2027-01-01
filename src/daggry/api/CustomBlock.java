@@ -23,6 +23,8 @@ public interface CustomBlock extends Block {
 
     CustomBlock drops(String item, int count);
 
+    CustomBlock fuel(double items);
+
     CustomBlock onUse(Consumer<BlockUse> run);
 
     default CustomBlock drops(String item) {

@@ -9,7 +9,7 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 | chat | |
 |-|-|
 | `ruby reloaded` | done |
-| `ruby reloaded, restart the game for: ruby stack size` | the code is new, that one thing waits for a restart |
+| `ruby reloaded, restart the game for: ruby_sword like` | the code is new, that one thing waits for a restart |
 | red text with a file and a line | it has an error, the old version keeps running |
 
 ## what changes right away
@@ -17,6 +17,7 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 - all the code in `onUse`, `onBlockBreak`, commands and keys
 - commands and recipes, also new and removed ones
 - names and pictures
+- every number of an item: stack size, damage, durability, food, fuel and so on. items people already have change too
 - what a block drops, and which tool it wants
 - whole new mods, as long as they don't add items, blocks or keys
 
@@ -24,7 +25,7 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 
 - new items, blocks and keys
 - removed ones. they stay until then but don't do anything
-- an item's stack size
+- an item's `like`
 - a block's `like`, `hardness`, `light` and `sound`
 - adding or removing the level in `tool("pickaxe", "iron")`
 - the key a key bind starts on. you don't get a message for this one

@@ -18,7 +18,9 @@ what `load` gives you.
 | `CustomBlock block(String id)` | makes a block and the item for it, see [blocks](blocks.md) |
 | `Recipe craft(String or Thing item)` | crafting recipe that makes one |
 | `Recipe craft(String or Thing item, int count)` | makes `count`, 1 to 99 |
-| `void smelt(String or Thing from, String or Thing to)` | furnace recipe |
+| `void smelt(String or Thing from, String or Thing to)` | furnace and blast furnace |
+| `void cook(String or Thing from, String or Thing to)` | furnace, smoker and campfire |
+| `Recipe smith(String or Thing item)` | smithing table, needs `from` twice |
 | `Command command(String words, run)` | makes a command, `run` gets a `CommandUse` |
 | `Key key(String id, String key, run)` | makes a key bind, `run` gets a `KeyUse` |
 | `Client client()` | the part that runs in the player's game, see [messages](messages.md) |
@@ -72,15 +74,57 @@ what `load` gives you.
 | `Item name(String name)` | the name players see |
 | `Item stackSize(int size)` | 1 to 99, normally 64 |
 | `Item texture(String file)` | picture in `mods/<mod id>/`, normally `<item>.png` |
+| `Item lore(String... lines)` | gray lines under the name |
+| `Item glint()` | shines like it's enchanted |
+| `Item fireproof()` | doesn't burn in lava |
+| `Item fuel(double items)` | how many items one smelts, 0 to 160 |
+| `Item like(String item)` | copies one of minecraft's items |
 | `Item onUse(run)` | right click, `run` gets an `ItemUse` |
+| `Item onHit(run)` | when someone gets hit with it, `run` gets an `ItemHit` |
+
+[tools, weapons and armor](tools-and-armor.md):
+
+| method | |
+|-|-|
+| `Item durability(int uses)` | uses until it breaks, 0 to 1000000. `0` never breaks |
+| `Item repairWith(String or Thing item)` | what repairs it, tags like `#planks` work too |
+| `Item enchanting(int level)` | 1 to 100 |
+| `Item miningSpeed(double speed)` | 1 to 10000 |
+| `Item damage(double damage)` | 0 to 2048, as the tooltip shows it |
+| `Item attackSpeed(double speed)` | 0.1 to 1024, as the tooltip shows it |
+| `Item armor(int points)` | 0 to 30, as the tooltip shows it |
+| `Item wornTexture(String file)` | picture on the body, 64x32 |
+
+[food](food.md):
+
+| method | |
+|-|-|
+| `Item food(int hunger)` | 0 to 20 |
+| `Item food(int hunger, double saturation)` | both 0 to 20 |
+| `Item drink()` | drinking instead of eating |
+| `Item alwaysEat()` | also when they're not hungry |
+| `Item eatTime(double seconds)` | 0.05 to 60, normally 1.6 |
+| `Item leftover(String or Thing item)` | what you get back |
+| `Item onEat(run)` | after eating or drinking, `run` gets an `ItemUse` |
 
 ## ItemUse
 
 | method | |
 |-|-|
 | `Player player()` | who used it |
-| `void useUp()` | takes one away |
+| `void useUp()` | takes one away, or one use if it has durability |
 | `void useUp(int count)` | takes more away |
+| `void cooldown(double seconds)` | they can't use this item for that long |
+
+## ItemHit
+
+| method | |
+|-|-|
+| `Player player()` | who hit |
+| `Living target()` | who gets hit, a `Mob` or a `Player` |
+| `double damage()` | the damage, before armor |
+| `void damage(double damage)` | changes it |
+| `void cancel()` | no damage |
 
 ## Block
 
@@ -103,6 +147,7 @@ has everything from `Block`, plus:
 | `CustomBlock sound(String sound)` | like `metal` |
 | `CustomBlock drops(String or Thing item)` | drops this instead of itself. call it again for more |
 | `CustomBlock drops(String or Thing item, int count)` | drops several |
+| `CustomBlock fuel(double items)` | how many items one smelts, 0 to 160 |
 | `CustomBlock onUse(run)` | right click, `run` gets a `BlockUse` |
 
 ## BlockUse
@@ -410,6 +455,8 @@ has everything from `Living`, plus:
 | `boolean take(String or Thing item)` | takes one |
 | `boolean take(String or Thing item, int count)` | takes several. nothing and `false` if they have less |
 | `Thing holding()` | the item in their main hand, air if empty |
+| `boolean wearing(String or Thing item)` | if they have that armor on |
+| `boolean mine(Place place)` | mines that block for them, `false` if it didn't work |
 | `int food()` | hunger, 0 to 20 |
 | `void food(int food)` | sets it |
 | `int levels()` | xp levels |

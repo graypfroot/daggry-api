@@ -44,6 +44,10 @@ on a fabric server, put the [dagbric](https://github.com/graypfroot/dagbric) jar
 
 if a mod with items or blocks is missing, or doesn't compile, the server doesn't start. that way those blocks don't disappear from the world. it tells you what to do.
 
+## different files
+
+numbers like damage and durability come from each player's own file, the server's are the ones that count. with an old file the tooltips are wrong and they mine at the old speed. they're told when they join.
+
 ## the settings
 
 the first start makes `daggry.properties` next to `server.properties`:

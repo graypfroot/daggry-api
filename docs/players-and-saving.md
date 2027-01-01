@@ -29,6 +29,8 @@ game.command("starter", e -> {
 | `count("torch")` | how many they have |
 | `take("torch", 5)` | takes five away. if they have less, it takes nothing and gives you `false` |
 | `holding()` | the item in their main hand, `holding().is("stick")` |
+| `wearing("iron_helmet")` | if they have that armor on |
+| `mine(place)` | mines that block for them with what they're holding, see [mining more than one block](tools-and-armor.md#mining-more-than-one-block) |
 | `food()`, `food(20)` | hunger, 0 to 20 |
 | `levels()`, `giveXp(50)` | xp levels, and giving points |
 | `mode()`, `mode("creative")` | survival, creative, adventure or spectator |

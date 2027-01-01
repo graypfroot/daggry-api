@@ -48,6 +48,7 @@ anything you set yourself wins over `like`, no matter which one comes first. it 
 | `light(7)` | how bright it is, 0 to 15 | 0 |
 | `sound("metal")` | the sound it makes | stone |
 | `drops("diamond", 2)` | what it drops | itself |
+| `fuel(80)` | how many items one of these smelts in a furnace, 0 to 160 | no fuel, also with `like` |
 
 "if you leave it out" is without `like`. with it, you get whatever that block has.
 

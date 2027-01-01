@@ -29,6 +29,11 @@
 | `there's already a mod called ...` | two files with the same id, probably a copy |
 | `item name "..." can only use a-z, 0-9 and _` | same for blocks and keys, and no `-` in these |
 | `can only make items inside load` | move that line out of `onUse` or wherever it is |
+| `like("shield") doesn't work yet` | [these do](items.md#like) |
+| `needs like("iron_pickaxe") or another pickaxe...` | that method only works on tools or armor, so copy one first |
+| `can't stack because it has durability` | take out `stackSize` |
+| `needs food() or drink(), you can't eat it yet` | `onEat`, `eatTime`, `alwaysEat` and `leftover` are for [food](food.md) |
+| `makes 2, but it can't stack` | tools and armor can only be crafted one at a time |
 | `this java has no compiler` | the installation uses another java. set it back to the one minecraft comes with |
 
 ## your mod got turned off
@@ -62,6 +67,7 @@ the usual ones:
 | purple and black squares | no picture. the log has the path it looked for |
 | a recipe is missing | the log says `skipped the recipe for ...` and which name is wrong |
 | a command is missing | `skipped /...` in the log, something else has that name |
+| armor looks like the one you copied | the log says what's wrong with the `wornTexture` picture |
 | a block drops nothing | it needs a better tool, see [tools](blocks.md#tools) |
 | the key does nothing | look in controls if it's bound, and on a server if it has the mod |
 
@@ -72,7 +78,7 @@ the usual ones:
 | `a server needs a jdk and not a jre` | install a jdk, java 25 for minecraft 26.4.1 |
 | `this server needs these in your mods folder` | [get those files](multiplayer.md#who-needs-what) from whoever runs the server |
 | `yours is another version` | your file has other items or blocks than the server's |
-| `this server has another version of ...` | you can play, but pictures or stack sizes may be wrong |
+| `this server has another version of ...` | you can play, but pictures or tooltips may be wrong |
 | `this server needs the newest daggry-loader or dagbric` | you joined without one, or the server is behind [a proxy](multiplayer.md#proxies) |
 | `you have a lot more or a lot fewer blocks` | take out mods the server doesn't have |
 

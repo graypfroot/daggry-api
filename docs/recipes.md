@@ -1,6 +1,6 @@
 # recipes
 
-crafting table and furnace. they show up in the recipe book like any other recipe, once you've had one of the ingredients.
+crafting table, furnaces, campfire and smithing table. crafting and furnace ones show up in the recipe book, once you've had one of the ingredients.
 
 ## with a shape
 
@@ -35,14 +35,14 @@ use `shape` or `from`, not both in one recipe.
 
 ## how many you get
 
-the number after the item: `game.craft(ruby, 9)` makes nine. leave it out for one. don't make it more than the item can stack to, or you get nothing. a recipe for 2 swords won't work.
+the number after the item: `game.craft(ruby, 9)` makes nine. leave it out for one. it can't be more than the item can stack to, so there's no recipe for 2 swords.
 
 ## any kind of planks
 
 put a `#` in front to use one of minecraft's item tags, which are groups of items:
 
 ```java
-game.craft("chest", 4).shape("ll", "ll").with('l', "#logs");
+game.craft("chest", 4).shape("lll", "l l", "lll").with('l', "#logs");
 ```
 
 `#planks`, `#logs`, `#wool` and `#coals` are some of them. the minecraft wiki has the full list under item tags.
@@ -50,13 +50,36 @@ game.craft("chest", 4).shape("ll", "ll").with('l', "#logs");
 ## furnace
 
 ```java
-Item dough = game.item("dough");
+Item ruby = game.item("ruby");
 
-game.smelt(dough, "bread");
-game.smelt("rotten_flesh", "leather");
+game.smelt("gravel", ruby);
+game.smelt(ruby, "redstone");
 ```
 
-takes 10 seconds and gives a little xp, like most furnace recipes. normal furnace only, it doesn't work in a blast furnace, smoker or campfire.
+takes 10 seconds and gives a little xp, like most furnace recipes. it also works in a blast furnace, in half the time. for food there's `cook`.
+
+if minecraft already has a recipe for the same thing, you may get that one instead. that goes for crafting too.
+
+## cooking
+
+```java
+Item dough = game.item("dough");
+
+game.cook(dough, "bread");
+```
+
+works in a furnace, a smoker and on a campfire.
+
+## smithing table
+
+```java
+Item ruby = game.item("ruby");
+Item sword = game.item("ruby_sword").like("diamond_sword");
+
+game.smith(sword).from("diamond_sword").from(ruby);
+```
+
+first what you upgrade, then what it costs. enchantments and damage stay on it. no template needed, that slot stays empty.
 
 ## there and back
 
@@ -73,6 +96,7 @@ game.craft(ruby, 9).from(block);
 | mistake | what happens |
 |-|-|
 | an item or tag that doesn't exist | that recipe is skipped, the log says which name was wrong, everything else works |
-| a broken shape, no ingredients, a missing `with` | the mod doesn't load and the log says why |
+| a broken shape, no ingredients, a missing `with`, 2 of your own tool | the mod doesn't load and the log says why |
+| more than fit in a slot, like 2 of minecraft's swords | that recipe doesn't work, and the log says so |
 
 recipes can be changed while the game runs, no restart.
