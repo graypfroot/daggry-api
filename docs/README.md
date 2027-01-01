@@ -1,0 +1,55 @@
+# daggry docs
+
+how to make minecraft mods with daggry-api. a mod is one `.java` file you drop in a folder. no gradle, no project setup, no json.
+
+```java
+import daggry.api.*;
+
+@Mod("lucky-dirt")
+class LuckyDirt {
+    void load(Game game) {
+        game.onBlockBreak(e -> {
+            if (!e.block().is("dirt")) return;
+            e.drop("diamond");
+            e.player().tell("lucky!");
+        });
+    }
+}
+```
+
+that's a whole mod.
+
+## pages
+
+| | |
+|-|-|
+| [getting started](getting-started.md) | installing the loader, your first mod, editor setup |
+| [items](items.md) | new items, pictures, right click |
+| [blocks](blocks.md) | new blocks, tools, drops, light, sounds |
+| [recipes](recipes.md) | crafting table and furnace |
+| [events](events.md) | when a block gets mined, when the game starts |
+| [commands](commands.md) | your own `/commands` with values |
+| [keys](keys.md) | key binds |
+| [players and saving](players-and-saving.md) | messages, giving items, teleporting, keeping data |
+| [live reload](live-reload.md) | what changes while the game runs and what needs a restart |
+| [when something breaks](troubleshooting.md) | error messages, crashes, missing mods |
+| [reference](reference.md) | every method on one page |
+
+full mods you can copy are in [examples](../examples).
+
+## what works right now
+
+- minecraft java edition 26.4.1, no other version
+- your own singleplayer worlds. multiplayer and dedicated servers aren't tested
+- fabric, forge and neoforge mods don't run on it
+
+## what it can't do yet
+
+- mobs, screens, world generation, enchantments
+- food, tools, armor or fuel as custom items
+- blocks that aren't a full cube (no slabs, stairs, plants)
+- timers, or code that runs every tick
+- recipes for anything except the crafting table and the furnace
+- mods as `.jar` files, or one mod split over several `.java` files
+
+some of that you can still do by [using minecraft's own code](events.md#using-minecrafts-own-code).

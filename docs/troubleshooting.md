@@ -1,0 +1,89 @@
+# when something breaks
+
+## where to look
+
+**on the title screen.** if a mod has an error there's a button in the top left corner, like `1 mod has an error`. click it to see which file, which line and what's wrong. fix the file and the button goes away by itself.
+
+**in the chat**, while you're in a world. errors show up in red with the file and the line.
+
+**in the log** at `logs/latest.log` in the game directory. lines from the loader start with `[daggry]`.
+
+**in the launcher's output log** for what the loader does before minecraft starts. that part isn't in `latest.log`. turn it on in the launcher settings, it's called something like "open output log when minecraft: java edition starts".
+
+## my mod does nothing
+
+1. is the loader running? the output log should have a line like `[daggry] 3 mods, ready in 900 ms`. if not, check the `-javaagent` bit in the [install steps](getting-started.md#install-it)
+2. is the file directly in `mods`, and does it end in `.java`? windows likes to hide that it's really `Hello.java.txt`
+3. is it the `mods` folder of the right game directory?
+4. is there an error button on the title screen?
+5. put a `game.log("here")` in the code that should run and look in the log
+
+## it doesn't load
+
+| message | fix |
+|-|-|
+| `doesn't compile` with lines under it | a java error. start with the first line, the others often go away with it |
+| `no class with @Mod in it` | put `@Mod("your-id")` above the class |
+| `needs a void load(Game game)` | the method is missing, or spelled differently |
+| `mod name "..." can only use a-z, 0-9, - and _` | no capitals and no spaces in the id |
+| `there's already a mod called ...` | two files with the same id, probably a copy |
+| `item name "..." can only use a-z, 0-9 and _` | same for blocks and keys, and no `-` in these |
+| `can only make items inside load` | move that line out of `onUse` or wherever it is |
+| `this java has no compiler` | the installation uses another java. set it back to the one minecraft comes with |
+
+## your mod got turned off
+
+`ruby broke when ruby:ruby was used, turned it off` means the code threw an error. the lines under it say which line and what was wrong.
+
+its items and blocks stay, so nothing in the world is lost. only the code stops. fix it and save, it's back on. until then it's also listed on the title screen.
+
+the usual ones:
+
+| message | fix |
+|-|-|
+| `no item called minecraft:ruby` | you wrote `"ruby"` for your own item. use the variable or `"your-mod:ruby"` |
+| `data() only works while a world is open` | you used it in `load` or `onStart` |
+| `count wasn't given` | give a default: `e.number("count", 1)` |
+| `/roll has no value called side` | a typo, the name has to match the one in the command |
+| `saved value coins isn't a number` | you saved it as something else before. `remove` it or pick a new name |
+| `no world called ...` | use `overworld`, `the_nether` or `the_end` |
+| `NullPointerException` | something was `null`. often a `place("home", null)` that wasn't saved yet |
+
+## it works but something's off
+
+| | |
+|-|-|
+| purple and black squares | no picture. the log has the path it looked for |
+| a recipe is missing | the log says `skipped the recipe for ...` and which name is wrong |
+| a command is missing | `skipped /...` in the log, something else has that name |
+| a block drops nothing | it needs a better tool, see [tools](blocks.md#tools) |
+| the key does nothing | look in controls if it's bound, and it only works in your own worlds |
+
+## minecraft crashed
+
+if minecraft crashes while it's running, you go back to the menu instead of the desktop. the screen says which mod and which line did it, and that mod is turned off. your world gets saved first.
+
+- **open report** opens the full crash report
+- **copy report** copies it, for when you want to ask someone
+- **title screen** carries on
+
+the reports are in `crash-reports` in the game directory.
+
+`No mod shows up in the error` means none of your mods were in it. it can still be one of them, just not directly.
+
+you get a normal crash if it happens while the game is starting, when it's out of memory, or when it crashes again within five seconds.
+
+## some mods this world uses are missing
+
+you see this when you open a world that has items or blocks from a mod that isn't there. maybe you removed it, maybe it has an error and didn't load.
+
+**if you open the world anyway, those blocks turn into air and those items are deleted.** putting the mod back doesn't bring them back.
+
+- cancel, fix the mod or put it back, and everything is still there
+- or make the backup it offers and open it
+
+the loader keeps track of this in `daggry.txt` in the world. if you open the world without the loader, nothing warns you.
+
+## starting over
+
+delete `.daggry` in the game directory while the game is closed. it only has compiled mods in it. it won't fix much, but it can't hurt.

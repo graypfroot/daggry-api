@@ -1,0 +1,38 @@
+# live reload
+
+save a mod file while the game runs and the new code is in after about a second. you don't have to do anything, it's always on.
+
+in a world, the chat tells you how it went. on the title screen, errors show up behind a button in the top left corner.
+
+| chat | |
+|-|-|
+| `ruby reloaded` | done |
+| `ruby reloaded, restart the game for: ruby stack size` | the code is new, that one thing waits for a restart |
+| red text with a file and a line | it has an error, the old version keeps running |
+
+## what changes right away
+
+- all the code in `onUse`, `onBlockBreak`, commands and keys
+- commands and recipes, also new and removed ones
+- names and pictures
+- what a block drops, and which tool it wants
+- whole new mods, as long as they don't add items, blocks or keys
+
+## what needs a restart
+
+- new items, blocks and keys
+- removed ones. they stay until then but don't do anything
+- an item's stack size
+- a block's `like`, `hardness`, `light` and `sound`
+- adding or removing the level in `tool("pickaxe", "iron")`
+- the key a key bind starts on. you don't get a message for this one
+
+minecraft makes its list of items and blocks once, when it starts. that's why.
+
+## what happens to your mod
+
+`load` runs again from the top, in a new copy of your class, and then `onStart` runs again. normal variables start over. [saved data](players-and-saving.md#saving-data) stays.
+
+if you started a thread, the old one keeps running next to the new one. so don't.
+
+a mod that got turned off because of an error is turned on again when you save the file.

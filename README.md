@@ -1,0 +1,26 @@
+# daggry-api
+
+make minecraft mods in one `.java` file. no gradle, no project setup, no json. save the file while the game runs and it's in.
+
+```java
+import daggry.api.*;
+
+@Mod("lucky-dirt")
+class LuckyDirt {
+    void load(Game game) {
+        game.onBlockBreak(e -> {
+            if (!e.block().is("dirt")) return;
+            e.drop("diamond");
+            e.player().tell("lucky!");
+        });
+    }
+}
+```
+
+items, blocks, recipes, commands, keys, teleporting and saving data work. java edition 26.4.1 and singleplayer only for now. it's early, stuff will change.
+
+- [docs](docs/README.md), start here
+- [examples](examples)
+- [daggry-loader](https://github.com/graypfroot/daggry-loader), you need this to run mods
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
