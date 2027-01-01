@@ -69,6 +69,7 @@ game.command("loaded", e -> {
 
 before you do:
 
+- this doesn't work on 1.20.1
 - a minecraft update can break this. code that only uses `daggry.api` has a much better chance of surviving
 - never touch minecraft's classes in `load`, minecraft hasn't started yet. inside `onUse`, commands and so on is fine
 - some names exist twice, like `Item`, `Block` and `Player`. write the full name of minecraft's one, like above
