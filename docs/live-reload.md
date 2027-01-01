@@ -31,7 +31,7 @@ minecraft makes its list of items and blocks once, when it starts. that's why.
 
 ## what happens to your mod
 
-`load` runs again from the top, in a new copy of your class, and then `onStart` runs again. normal variables start over. [saved data](players-and-saving.md#saving-data) stays.
+`load` runs again from the top, in a new copy of your class, and then `onStart` runs again. normal variables and timers start over. [saved data](players-and-saving.md#saving-data) stays.
 
 if you started a thread, the old one keeps running next to the new one. so don't.
 

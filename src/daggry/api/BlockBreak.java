@@ -5,6 +5,10 @@ public interface BlockBreak {
 
     Player player();
 
+    Place place();
+
+    void cancel();
+
     void drop(String item, int count);
 
     default void drop(String item) {

@@ -43,6 +43,7 @@ the usual ones:
 |-|-|
 | `no item called minecraft:ruby` | you wrote `"ruby"` for your own item. use the variable or `"your-mod:ruby"` |
 | `data() only works while a world is open` | you used it in `load` or `onStart` |
+| `that only works while a world is open` | same, with `game.world()`, `game.players()`, `game.tell()` or `game.run()` |
 | `count wasn't given` | give a default: `e.number("count", 1)` |
 | `/roll has no value called side` | a typo, the name has to match the one in the command |
 | `saved value coins isn't a number` | you saved it as something else before. `remove` it or pick a new name |
@@ -75,7 +76,7 @@ you get a normal crash if it happens while the game is starting, when it's out o
 
 ## some mods this world uses are missing
 
-you see this when you open a world that has items or blocks from a mod that isn't there. maybe you removed it, maybe it has an error and didn't load.
+you see this when a mod with items or blocks was there the last time you opened the world and isn't now. maybe you removed it, maybe it has an error and didn't load. it also shows up if you never used anything from that mod.
 
 **if you open the world anyway, those blocks turn into air and those items are deleted.** putting the mod back doesn't bring them back.
 

@@ -1,17 +1,43 @@
 package daggry.api;
 
-public interface Player {
-    String name();
-
+public interface Player extends Living {
     void tell(String text);
+
+    void hint(String text);
+
+    void title(String big, String small);
+
+    void sound(String sound);
 
     void give(String item, int count);
 
-    Place place();
+    int count(String item);
 
-    void teleport(Place place);
+    boolean take(String item, int count);
+
+    Thing holding();
+
+    int food();
+
+    void food(int food);
+
+    int levels();
+
+    void giveXp(int points);
+
+    String mode();
+
+    void mode(String mode);
+
+    boolean sneaking();
+
+    boolean sprinting();
 
     Data data();
+
+    default void title(String text) {
+        title(text, "");
+    }
 
     default void give(String item) {
         give(item, 1);
@@ -23,5 +49,21 @@ public interface Player {
 
     default void give(Thing item) {
         give(item.id(), 1);
+    }
+
+    default int count(Thing item) {
+        return count(item.id());
+    }
+
+    default boolean take(String item) {
+        return take(item, 1);
+    }
+
+    default boolean take(Thing item, int count) {
+        return take(item.id(), count);
+    }
+
+    default boolean take(Thing item) {
+        return take(item.id(), 1);
     }
 }

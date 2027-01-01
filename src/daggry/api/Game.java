@@ -1,5 +1,6 @@
 package daggry.api;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public interface Game {
@@ -18,6 +19,44 @@ public interface Game {
     void onStart(Runnable run);
 
     void onBlockBreak(Consumer<BlockBreak> run);
+
+    void onBlockPlace(Consumer<BlockPlace> run);
+
+    void onBlockClick(Consumer<BlockClick> run);
+
+    void onMobKill(Consumer<MobKill> run);
+
+    void onMobDeath(Consumer<MobDeath> run);
+
+    void onMobHit(Consumer<MobHit> run);
+
+    void onMobClick(Consumer<MobClick> run);
+
+    void onPlayerHurt(Consumer<PlayerHurt> run);
+
+    void onPlayerDeath(Consumer<PlayerDeath> run);
+
+    void onJoin(Consumer<PlayerEvent> run);
+
+    void onLeave(Consumer<PlayerEvent> run);
+
+    void onRespawn(Consumer<PlayerEvent> run);
+
+    void onChat(Consumer<Chat> run);
+
+    void onTick(Runnable run);
+
+    Task after(double seconds, Runnable run);
+
+    Task every(double seconds, Runnable run);
+
+    World world(String name);
+
+    List<Player> players();
+
+    void tell(String text);
+
+    void run(String command);
 
     Data data();
 

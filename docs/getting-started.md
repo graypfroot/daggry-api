@@ -72,7 +72,7 @@ your game directory
     New World
       daggry              data your mods saved
         ruby.json
-      daggry.txt          which mod items and blocks the world uses
+      daggry.txt          which mod items and blocks there were last time
 ```
 
 the picture folder has the name of the mod id, not the file name. you can delete `.daggry` whenever the game is closed, it gets made again. leave the stuff in `saves` alone.

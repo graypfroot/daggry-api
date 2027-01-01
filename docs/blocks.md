@@ -99,7 +99,7 @@ there are more, about one for every kind of block in the game. a name that doesn
 
 ## right click
 
-`onUse` runs when a player right clicks the block. `e.player()` is who, `e.block()` is the block.
+`onUse` runs when a player right clicks the block. `e.player()` is who, `e.block()` is the block and `e.place()` is where.
 
 ```java
 game.block("bell_box").like("oak_planks").onUse(e -> {

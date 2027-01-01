@@ -23,16 +23,37 @@ what `load` gives you.
 | `Key key(String id, String key, run)` | makes a key bind, `run` gets a `KeyUse` |
 | `void onStart(run)` | when the game is done loading, and after every live reload |
 | `void onBlockBreak(run)` | when a player mines a block, `run` gets a `BlockBreak` |
+| `void onBlockPlace(run)` | `run` gets a `BlockPlace` |
+| `void onBlockClick(run)` | `run` gets a `BlockClick` |
+| `void onMobKill(run)` | `run` gets a `MobKill` |
+| `void onMobDeath(run)` | `run` gets a `MobDeath` |
+| `void onMobHit(run)` | `run` gets a `MobHit` |
+| `void onMobClick(run)` | `run` gets a `MobClick` |
+| `void onPlayerHurt(run)` | `run` gets a `PlayerHurt` |
+| `void onPlayerDeath(run)` | `run` gets a `PlayerDeath` |
+| `void onJoin(run)` | `run` gets a `PlayerEvent` |
+| `void onLeave(run)` | `run` gets a `PlayerEvent` |
+| `void onRespawn(run)` | `run` gets a `PlayerEvent` |
+| `void onChat(run)` | `run` gets a `Chat` |
+| `void onTick(run)` | 20 times a second |
+| `Task after(double seconds, run)` | runs once, later |
+| `Task every(double seconds, run)` | runs again and again |
+| `World world(String name)` | a world by name, only while one is open |
+| `List<Player> players()` | everyone who's playing, only while a world is open |
+| `void tell(String text)` | a chat message to everyone, only while a world is open |
+| `void run(String command)` | runs a command as the server, only while a world is open |
 | `Data data()` | saved data for the world, only while one is open |
 | `void log(String text)` | writes to the log |
 
 ## Thing
 
-`Item`, `Block` and `CustomBlock` all have this.
+`Item`, `Block`, `CustomBlock` and `Mob` all have this.
 
 | method | |
 |-|-|
 | `String id()` | the full id, like `gems:ruby` |
+| `boolean is(String id)` | if it's that one. without a prefix it means minecraft's |
+| `boolean is(Thing thing)` | if it's that one from your mod |
 
 ## Item
 
@@ -53,12 +74,7 @@ what `load` gives you.
 
 ## Block
 
-any block, also minecraft's own.
-
-| method | |
-|-|-|
-| `boolean is(String id)` | if it's that block. without a prefix it means minecraft's |
-| `boolean is(Thing thing)` | if it's that block from your mod |
+any block, also minecraft's own. has `id` and `is` from `Thing`.
 
 ## CustomBlock
 
@@ -85,6 +101,7 @@ has everything from `Block`, plus:
 |-|-|
 | `Block block()` | the block |
 | `Player player()` | who clicked it |
+| `Place place()` | where it is |
 
 ## BlockBreak
 
@@ -92,8 +109,105 @@ has everything from `Block`, plus:
 |-|-|
 | `Block block()` | the block that was mined |
 | `Player player()` | who mined it |
+| `Place place()` | where it was |
+| `void cancel()` | the block stays |
 | `void drop(String or Thing item)` | drops one extra |
 | `void drop(String or Thing item, int count)` | drops several extra |
+
+## BlockPlace
+
+| method | |
+|-|-|
+| `Block block()` | the block |
+| `Player player()` | the player |
+| `Place place()` | where it is |
+
+## BlockClick
+
+| method | |
+|-|-|
+| `Block block()` | the block |
+| `Player player()` | the player |
+| `Place place()` | where it is |
+| `void cancel()` | stops it |
+
+## MobKill
+
+| method | |
+|-|-|
+| `Mob mob()` | the mob |
+| `Player player()` | who killed it |
+| `String cause()` | minecraft's short name, like `fall` |
+| `void drop(String or Thing item)` | drops one extra |
+| `void drop(String or Thing item, int count)` | drops several extra |
+
+## MobDeath
+
+| method | |
+|-|-|
+| `Mob mob()` | the mob |
+| `String cause()` | minecraft's short name, like `fall` |
+| `void drop(String or Thing item)` | drops one extra |
+| `void drop(String or Thing item, int count)` | drops several extra |
+
+## MobHit
+
+| method | |
+|-|-|
+| `Mob mob()` | the mob |
+| `Player player()` | the player |
+| `double damage()` | before armor |
+| `void damage(double damage)` | changes it |
+| `void cancel()` | stops it |
+
+## MobClick
+
+| method | |
+|-|-|
+| `Mob mob()` | the mob |
+| `Player player()` | the player |
+| `void cancel()` | stops it |
+
+## PlayerHurt
+
+| method | |
+|-|-|
+| `Player player()` | the player |
+| `Mob mob()` | who did it, or `null` |
+| `String cause()` | minecraft's short name, like `fall` |
+| `double damage()` | before armor |
+| `void damage(double damage)` | changes it |
+| `void cancel()` | stops it |
+
+## PlayerDeath
+
+| method | |
+|-|-|
+| `Player player()` | the player |
+| `Mob mob()` | who did it, or `null` |
+| `String cause()` | minecraft's short name, like `fall` |
+
+## PlayerEvent
+
+for joining, leaving and respawning.
+
+| method | |
+|-|-|
+| `Player player()` | the player |
+
+## Chat
+
+| method | |
+|-|-|
+| `Player player()` | the player |
+| `String text()` | what they said |
+| `void cancel()` | stops it |
+
+## Task
+
+| method | |
+|-|-|
+| `void stop()` | stops the timer |
 
 ## Recipe
 
@@ -139,17 +253,88 @@ types for values: `word`, `text`, `number`, `decimal`, `player`, `item`, or a ra
 |-|-|
 | `Player player()` | who pressed it |
 
-## Player
+## Living
+
+players and mobs both have all of this.
 
 | method | |
 |-|-|
 | `String name()` | their name |
-| `void tell(String text)` | a chat message only they see |
-| `void give(String or Thing item)` | gives one |
-| `void give(String or Thing item, int count)` | gives several, what doesn't fit lands on the ground |
+| `World world()` | the world they're in |
 | `Place place()` | where they are and where they look |
 | `void teleport(Place place)` | sends them there, also to another world |
+| `void push(double x, double y, double z)` | a push |
+| `double health()` | 2 is one heart |
+| `void health(double health)` | sets it |
+| `double maxHealth()` | the most they can have |
+| `void heal(double health)` | gives some back |
+| `void hurt(double damage)` | damage that ignores armor |
+| `void hurt(double damage, Player by)` | damage that counts as done by a player |
+| `void kill()` | dead |
+| `void burn(int seconds)` | on fire, 0 puts it out |
+| `void effect(String effect, int seconds)` | an effect at level 1 |
+| `void effect(String effect, int seconds, int level)` | level 1 to 256 |
+| `void clearEffects()` | removes all effects |
+
+## Mob
+
+has everything from `Living` and `Thing`, plus:
+
+| method | |
+|-|-|
+| `void name(String name)` | gives it a name tag |
+| `void remove()` | gone without dying |
+
+## Player
+
+has everything from `Living`, plus:
+
+| method | |
+|-|-|
+| `void tell(String text)` | a chat message only they see |
+| `void hint(String text)` | short text above the hotbar |
+| `void title(String text)` | big text |
+| `void title(String big, String small)` | big text with small text under it |
+| `void sound(String sound)` | a sound only they hear |
+| `void give(String or Thing item)` | gives one |
+| `void give(String or Thing item, int count)` | gives several, what doesn't fit lands on the ground |
+| `int count(String or Thing item)` | how many they have |
+| `boolean take(String or Thing item)` | takes one |
+| `boolean take(String or Thing item, int count)` | takes several. nothing and `false` if they have less |
+| `Thing holding()` | the item in their main hand, air if empty |
+| `int food()` | hunger, 0 to 20 |
+| `void food(int food)` | sets it |
+| `int levels()` | xp levels |
+| `void giveXp(int points)` | gives xp points |
+| `String mode()` | `survival`, `creative`, `adventure` or `spectator` |
+| `void mode(String mode)` | changes it |
+| `boolean sneaking()` | if they're sneaking |
+| `boolean sprinting()` | if they're sprinting |
 | `Data data()` | saved data for this player in this world |
+
+## World
+
+| method | |
+|-|-|
+| `String name()` | like `minecraft:overworld` |
+| `Block block(Place place)` | the block there |
+| `void set(Place place, String or Thing block)` | puts a block there |
+| `void mine(Place place)` | breaks it with drops |
+| `Mob spawn(String mob, Place place)` | spawns it |
+| `void drop(Place place, String or Thing item)` | drops one |
+| `void drop(Place place, String or Thing item, int count)` | drops several |
+| `void explode(Place place, double power)` | tnt is 4 |
+| `void explode(Place place, double power, boolean breakBlocks)` | `false` leaves the blocks alone |
+| `void lightning(Place place)` | lightning |
+| `void sound(Place place, String sound)` | a sound everyone nearby hears |
+| `void particles(Place place, String particle, int count)` | particles |
+| `List<Player> players()` | players in this world |
+| `List<Mob> mobs()` | all loaded mobs |
+| `List<Mob> mobs(Place near, double distance)` | the ones close to a place |
+| `int time()` | 0 to 23999 |
+| `void time(int time)` | sets it |
+| `boolean raining()` | if it's raining |
+| `void rain(boolean rain)` | starts or stops it |
 
 ## Place
 

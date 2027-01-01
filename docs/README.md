@@ -27,7 +27,8 @@ that's a whole mod.
 | [items](items.md) | new items, pictures, right click |
 | [blocks](blocks.md) | new blocks, tools, drops, light, sounds |
 | [recipes](recipes.md) | crafting table and furnace |
-| [events](events.md) | when a block gets mined, when the game starts |
+| [events](events.md) | when something gets mined, killed, hurt, placed, clicked or said, and timers |
+| [mobs and worlds](worlds.md) | spawning, blocks, explosions, weather, effects |
 | [commands](commands.md) | your own `/commands` with values |
 | [keys](keys.md) | key binds |
 | [players and saving](players-and-saving.md) | messages, giving items, teleporting, keeping data |
@@ -45,10 +46,9 @@ full mods you can copy are in [examples](../examples).
 
 ## what it can't do yet
 
-- mobs, screens, world generation, enchantments
+- your own kinds of mobs, screens, ore and world generation, enchantments
 - food, tools, armor or fuel as custom items
 - blocks that aren't a full cube (no slabs, stairs, plants)
-- timers, or code that runs every tick
 - recipes for anything except the crafting table and the furnace
 - mods as `.jar` files, or one mod split over several `.java` files
 

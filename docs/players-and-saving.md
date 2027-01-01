@@ -17,10 +17,29 @@ game.command("starter", e -> {
 |-|-|
 | `name()` | their name |
 | `tell("hi")` | a chat message only they see |
+| `hint("hi")` | short text above the hotbar |
+| `title("big", "small")` | big text in the middle of the screen |
+| `sound("entity.player.levelup")` | a sound only they hear |
 | `give("torch", 32)` | puts it in their inventory. what doesn't fit lands on the ground |
+| `count("torch")` | how many they have |
+| `take("torch", 5)` | takes five away. if they have less, it takes nothing and gives you `false` |
+| `holding()` | the item in their main hand, `holding().is("stick")` |
+| `food()`, `food(20)` | hunger, 0 to 20 |
+| `levels()`, `giveXp(50)` | xp levels, and giving points |
+| `mode()`, `mode("creative")` | survival, creative, adventure or spectator |
+| `sneaking()`, `sprinting()` | what they're doing |
 | `place()` | where they are |
 | `teleport(place)` | sends them somewhere |
 | `data()` | things you saved for them |
+
+everything [mobs can do](worlds.md#mobs), like `health`, `hurt`, `effect` and `push`, works on players too. `game.players()` is everyone who's playing, and `game.tell("hi")` tells all of them.
+
+```java
+game.command("buy_sword", e -> {
+    if (e.player().take("emerald", 10)) e.player().give("diamond_sword");
+    else e.tell("that's 10 emeralds");
+});
+```
 
 `give` with an item that doesn't exist turns your mod off, so watch the spelling.
 

@@ -1,11 +1,3 @@
 package daggry.api;
 
-public interface Block extends Thing {
-    default boolean is(String id) {
-        return id().equals(id.contains(":") ? id : "minecraft:" + id);
-    }
-
-    default boolean is(Thing thing) {
-        return id().equals(thing.id());
-    }
-}
+public interface Block extends Thing {}

@@ -4,4 +4,6 @@ public interface BlockUse {
     Block block();
 
     Player player();
+
+    Place place();
 }
