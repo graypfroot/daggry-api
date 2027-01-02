@@ -103,6 +103,8 @@ you can walk through them, they break at once and pop off when the block under t
 
 they stand on dirt, grass and farmland. with `growsOn` only on what you list, so write `grass_block` too if you want that. groups like `"#sand"` work, and so do your own blocks.
 
+to find them in the world there's [game.plant](ores.md#plants).
+
 plants don't grow or spread by themselves. [every](machines.md#on-its-own) can do that:
 
 ```java

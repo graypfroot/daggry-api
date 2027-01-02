@@ -11,6 +11,11 @@ your mods work on servers and in worlds you open to lan. most mods don't need an
 | only commands, events, timers, saving and so on | nothing, they can join with normal minecraft |
 | items or blocks | [daggry-loader](https://github.com/graypfroot/daggry-loader) or [dagbric](https://github.com/graypfroot/dagbric), and the same mod file with its pictures |
 | keys or [messages](messages.md) | the same, but they can still join without it. those things just don't work for them |
+| [menus](menus.md), `player.bar` | nothing |
+| [windows](menus.md#windows) | nothing on 26.4.1, dagbric on 1.21.1 and 1.20.1 |
+| `player.draw` | daggry-loader or dagbric, but not the mod |
+| [your own sounds](sounds.md) | the mod to hear them, they can still join without it |
+| [ores and plants](ores.md) | the same as for the block. nothing for minecraft's blocks |
 
 if someone joins without the items or blocks, they get a list of the files that are missing:
 
@@ -50,6 +55,8 @@ numbers like damage and durability come from each player's own file, the server'
 
 if a block has another `shape`, other `states`, or a `front` or `walkThrough` in only one of the files, they can't join until they have the same one.
 
+if your mod has [settings](settings.md#on-a-server) that decide which items exist, players need the same ones. they're told which line to change.
+
 ## the settings
 
 the first start makes `daggry.properties` next to `server.properties`:
@@ -62,7 +69,7 @@ the first start makes `daggry.properties` next to `server.properties`:
 
 ## the /daggry command
 
-for operators and the console. in your own world, only for you.
+for operators and the console. in your own world, only for you, also not through `/execute as` or a command block.
 
 | | |
 |-|-|
@@ -70,6 +77,7 @@ for operators and the console. in your own world, only for you.
 | `/daggry errors` | what went wrong |
 | `/daggry reload` | loads the mods you changed |
 | `/daggry on ruby` | turns a mod back on |
+| `/daggry settings ruby` | shows and changes its [settings](settings.md#changing-them-in-the-game) |
 
 ## changing mods while people play
 

@@ -19,7 +19,7 @@ class LuckyDirt {
 
 **Looking for compatibility with fabric mods?** check out [dagbric](https://github.com/graypfroot/dagbric).
 
-items, tools, armor, food, blocks, recipes, commands, keys, events, mobs, timers, teleporting and saving data work, in singleplayer and [on servers](docs/multiplayer.md). java edition 26.4.1, or 1.21.1 and 1.20.1 with dagbric. it's early, stuff will change.
+items, tools, armor, food, blocks, ores, machines, menus, sounds, recipes, commands, keys, events, mobs, timers, settings and saving data work, in singleplayer and [on servers](docs/multiplayer.md). java edition 26.4.1, or 1.21.1 and 1.20.1 with dagbric. it's early, stuff will change.
 
 - [docs](docs/README.md), start here
 - [examples](examples)

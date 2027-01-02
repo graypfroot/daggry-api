@@ -2,7 +2,7 @@
 
 every method there is. `Thing` means an item or block from your mod, so you can pass the variable instead of a name.
 
-only inside `load`: making items, blocks, recipes, commands and keys, and changing their settings. also `onReceive`, `onPacket` and `client.onTick`.
+only inside `load`: making items, blocks, ores, plants, settings, recipes, commands and keys, and changing them. also `subtitle`, `onReceive`, `onPacket` and `client.onTick`. menus and windows can be made everywhere.
 
 ## Mod
 
@@ -16,6 +16,12 @@ what `load` gives you.
 |-|-|
 | `Item item(String id)` | makes an item, see [items](items.md) |
 | `CustomBlock block(String id)` | makes a block and the item for it, see [blocks](blocks.md) |
+| `Ore ore(String or Block block)` | puts a block in the ground, see [ores](ores.md) |
+| `Plant plant(String or Block block)` | lets a block grow in the world, see [plants](ores.md#plants) |
+| `Menu menu(String title, String... rows)` | makes a menu, see [menus](menus.md) |
+| `Window window(String title)` | makes a window, see [windows](menus.md#windows) |
+| `Setting setting(String name, normal)` | `true` or `false`, an `int`, a `double` or text, see [settings](settings.md) |
+| `void subtitle(String sound, String text)` | the subtitle of one of your sounds |
 | `Recipe craft(String or Thing item)` | crafting recipe that makes one |
 | `Recipe craft(String or Thing item, int count)` | makes `count`, 1 to 99 |
 | `void smelt(String or Thing from, String or Thing to)` | furnace and blast furnace |
@@ -57,6 +63,7 @@ what `load` gives you.
 | `void run(String command)` | runs a command as the server, only while a world is open |
 | `Data data()` | saved data for the world, only while one is open |
 | `Data data(String uuid)` | saved data for a player, also if they're not here |
+| `Slots slots(String name, int size)` | slots that belong to the world, 1 to 54 |
 | `void log(String text)` | writes to the log |
 
 ## Thing
@@ -66,7 +73,7 @@ what `load` gives you.
 | method | |
 |-|-|
 | `String id()` | the full id, like `gems:ruby` |
-| `boolean is(String id)` | if it's that one. without a prefix it means minecraft's |
+| `boolean is(String id)` | if it's that one. without a prefix it means minecraft's. `"#logs"` is a [group](blocks.md#is-it-my-block) |
 | `boolean is(Thing thing)` | if it's that one from your mod |
 
 ## Item
@@ -149,10 +156,15 @@ has everything from `Block`, plus:
 | `CustomBlock tool(String tool)` | `pickaxe`, `axe`, `shovel` or `hoe` is faster |
 | `CustomBlock tool(String tool, String level)` | needed to drop anything. `wood`, `stone`, `iron` or `diamond` |
 | `CustomBlock light(int level)` | 0 to 15 |
-| `CustomBlock sound(String sound)` | like `metal` |
+| `CustomBlock sound(String sound)` | like `metal`, or your own `ding.ogg` |
+| `CustomBlock sound(String when, String sound)` | `break`, `place`, `step`, `hit` or `fall` |
 | `CustomBlock drops(String or Thing item)` | drops this instead of itself. call it again for more |
-| `CustomBlock drops(String or Thing item, int count)` | drops several |
+| `CustomBlock drops(String or Thing item, int count)` | drops several. on 1.20.1 a full stack at most |
+| `CustomBlock drops(String or Thing item, int least, int most)` | drops a random number, 0 to 99 |
 | `CustomBlock silkTouch()` | only drops itself with silk touch |
+| `CustomBlock fortune()` | more drops with fortune |
+| `CustomBlock xp(int points)` | xp when it's mined, 0 to 1000 |
+| `CustomBlock xp(int least, int most)` | a random number of them |
 | `CustomBlock fuel(double items)` | how many items one smelts, 0 to 160 |
 | `CustomBlock falls()` | falls like sand |
 | `CustomBlock slippery()` | like ice |
@@ -169,6 +181,8 @@ has everything from `Block`, plus:
 | `CustomBlock light(String state, int level)` | light of one state |
 | `CustomBlock power(int level)` | gives redstone power, 0 to 15 |
 | `CustomBlock power(String state, int level)` | power of one state |
+| `CustomBlock slots(int size)` | a chest with 1 to 54 slots |
+| `CustomBlock slots(Menu menu)` | a machine with the slots of that menu |
 | `CustomBlock onUse(run)` | right click, `run` gets a `BlockUse` |
 | `CustomBlock onPlace(run)` | a player places it, `run` gets a `BlockPlace` |
 | `CustomBlock onRemove(run)` | it's gone, no matter how, `run` gets a `BlockEvent` |
@@ -176,6 +190,113 @@ has everything from `Block`, plus:
 | `CustomBlock onStep(double seconds, run)` | the same, and again while they stay |
 | `CustomBlock onPower(run)` | redstone power on or off, `run` gets a `BlockEvent` |
 | `CustomBlock every(double seconds, run)` | again and again for each placed one, `run` gets a `BlockEvent` |
+
+## Ore
+
+see [ores](ores.md).
+
+| method | |
+|-|-|
+| `Ore like(String ore)` | the same places as one of minecraft's |
+| `Ore size(int blocks)` | blocks in a vein, 1 to 600 |
+| `Ore perChunk(double veins)` | 0 to 256 |
+| `Ore height(int lowest, int highest)` | from where to where, -2048 to 2047 |
+| `Ore height(int lowest, int highest, int most)` | with the most at one height |
+| `Ore in(String... where)` | biomes, groups of biomes or worlds |
+| `Ore deepslate(String or Block block)` | the block for deepslate |
+| `Ore replaces(String... blocks)` | what it can replace, groups like `#dirt` work too |
+| `Ore replaces(Block block)` | the same with one of your own |
+
+## Plant
+
+see [plants](ores.md#plants).
+
+| method | |
+|-|-|
+| `Plant size(int plants)` | how many together, 1 to 64 |
+| `Plant perChunk(double patches)` | 0 to 256 |
+| `Plant height(int lowest, int highest)` | on floors between these heights, not only on the surface. -2048 to 2047 |
+| `Plant in(String... where)` | biomes, groups of biomes or worlds |
+
+## Setting
+
+see [settings](settings.md).
+
+| method | |
+|-|-|
+| `Setting about(String text)` | a line above it in the file |
+| `Setting between(double least, double most)` | for numbers |
+| `Setting choices(String... choices)` | for text, only these |
+| `boolean yes()` | on or off |
+| `int number()` | a whole number |
+| `double decimal()` | a number |
+| `String text()` | text. works for all kinds |
+| `List<String> list()` | text with commas, split up |
+
+## Menu
+
+see [menus](menus.md).
+
+| method | |
+|-|-|
+| `Menu button(String or Thing item, String text, run)` | the next free place, `run` gets a `MenuClick` |
+| `Menu button(char letter, String or Thing item, String text, run)` | where that letter is |
+| `Menu item(char letter, String or Thing item, String text)` | a picture that does nothing |
+| `Menu slot(char letter, String... only)` | real slots, for everything or only for these |
+| `Menu slot(char letter, Thing only)` | the same with one of your own |
+| `Menu output(char letter)` | slots people can only take from |
+
+## MenuClick
+
+| method | |
+|-|-|
+| `Player player()` | who clicked |
+| `boolean right()` | right click |
+| `boolean shift()` | with shift |
+| `Slots slots()` | the slots of the menu |
+
+## Slots
+
+from `e.block().slots()`, `e.slots()` in a menu, `player.slots` and `game.slots`. a block keeps its things by letter when you change the drawing, the other two [only grow at the end](menus.md#a-backpack).
+
+| method | |
+|-|-|
+| `int size()` | how many |
+| `Slots at(char letter)` | only the ones with that letter in the menu, for blocks and in clicks |
+| `Slots at(int slot)` | only one, the first is 0 |
+| `Thing item()` | the first thing in there, air if it's empty |
+| `int count()` | how many things |
+| `int count(String or Thing item)` | how many of that one |
+| `boolean give(String or Thing item)` | puts one in |
+| `boolean give(String or Thing item, int count)` | puts several in. nothing and `false` if they don't fit |
+| `boolean take(String or Thing item)` | takes one out |
+| `boolean take(String or Thing item, int count)` | takes several out. nothing and `false` if there are less |
+| `void clear()` | empties them |
+
+## Window
+
+see [windows](menus.md#windows).
+
+| method | |
+|-|-|
+| `Window text(String text)` | some text |
+| `Window item(String or Thing item, String text)` | an item with text |
+| `Window input(String name, String now)` | a text field |
+| `Window number(String name, int least, int most, int now)` | a slider. `most` can't be smaller than `least` |
+| `Window yes(String name, boolean now)` | a switch |
+| `Window choice(String name, String... choices)` | one of these, starts with the first. none at all is an error |
+| `Window button(String text, run)` | `run` gets a `WindowUse` |
+
+## WindowUse
+
+| method | |
+|-|-|
+| `Player player()` | who pressed the button |
+| `String text(String name)` | an `input` or `choice`. [this is how](menus.md#windows) you get a number out of it |
+| `int number(String name)` | a `number` |
+| `boolean yes(String name)` | a `yes` |
+| `double decimal(String name)` | the same as `number` |
+| `boolean has(String name)` | always `true`. a name the window doesn't have is an error |
 
 ## PlacedBlock
 
@@ -187,6 +308,7 @@ one block in a world. you get it from events, `world.block` and `look.block`. ha
 | `void state(String state)` | changes it, only for your own blocks |
 | `boolean powered()` | if it gets redstone power |
 | `Data data()` | what you saved in it, only for your own blocks |
+| `Slots slots()` | what's in its slots, only for your own blocks with `slots` |
 
 ## BlockEvent
 
@@ -401,7 +523,11 @@ from `game.client()`. only works in client code, see [messages](messages.md).
 | `void hint(String text)` | short text above the hotbar |
 | `void title(String text)` | big text |
 | `void title(String big, String small)` | big text with small text under it |
+| `void draw(String where, String text)` | text on the screen, `""` takes it away |
+| `void draw(String where, double part, String color)` | a bar on the screen |
 | `void sound(String sound)` | a sound |
+| `void sound(String sound, double volume, double pitch)` | volume 0 to 100, pitch 0.5 to 2 |
+| `Setting setting(String name, normal)` | a setting of this player, only inside `load` |
 
 ## Message and ClientMessage
 
@@ -501,10 +627,24 @@ has everything from `Living`, plus:
 | `boolean canSend()` | if they have this mod |
 | `void send(String message, values...)` | a message to their game |
 | `void tell(String text)` | a chat message only they see |
-| `void hint(String text)` | short text above the hotbar |
+| `void hint(String text)` | short text above the hotbar. an open menu hides it, and `title` too |
 | `void title(String text)` | big text |
 | `void title(String big, String small)` | big text with small text under it |
+| `void bar(String text, double part, String color)` | a bar at the top, `part` is 0 to 1 |
+| `void hideBar()` | that one is gone |
+| `void draw(String where, String text)` | text in a corner or above the hotbar, `""` takes it away |
+| `void draw(String where, double part, String color)` | a bar there |
 | `void sound(String sound)` | a sound only they hear |
+| `void sound(String sound, double volume, double pitch)` | volume 0 to 100, pitch 0.5 to 2 |
+| `void stopSound(String sound)` | stops it |
+| `void music(String sound)` | again and again instead of minecraft's music, only with daggry |
+| `void stopMusic()` | stops that |
+| `void open(Menu menu)` | opens a menu without slots |
+| `void open(Menu menu, Slots slots)` | opens a menu with these slots |
+| `void open(String title, Slots slots)` | opens them like a chest |
+| `boolean open(Window window)` | `false` if they can't see windows |
+| `boolean ask(String question, run)` | a window with one text field, `run` gets the text |
+| `void close()` | closes the menu, window or chest they have open |
 | `void give(String or Thing item)` | gives one |
 | `void give(String or Thing item, int count)` | gives several, what doesn't fit lands on the ground |
 | `int count(String or Thing item)` | how many they have |
@@ -522,6 +662,7 @@ has everything from `Living`, plus:
 | `boolean sneaking()` | if they're sneaking |
 | `boolean sprinting()` | if they're sprinting |
 | `Data data()` | saved data for this player in this world |
+| `Slots slots(String name, int size)` | slots of this player in this world, 1 to 54 |
 
 ## World
 
@@ -539,6 +680,7 @@ has everything from `Living`, plus:
 | `void explode(Place place, double power, boolean breakBlocks)` | `false` leaves the blocks alone |
 | `void lightning(Place place)` | lightning |
 | `void sound(Place place, String sound)` | a sound everyone nearby hears |
+| `void sound(Place place, String sound, double volume, double pitch)` | volume 0 to 100, pitch 0.5 to 2 |
 | `void particles(Place place, String particle, int count)` | particles |
 | `List<Player> players()` | players in this world |
 | `List<Mob> mobs()` | all loaded mobs |

@@ -2,7 +2,7 @@
 
 your mod runs on the server. in singleplayer that's your own game, but on a real server it's another computer. messages are for when something has to happen in the player's game.
 
-you need this less often than you think. `player.hint`, `player.title`, `player.sound`, particles and keys all work without it.
+you need this less often than you think. `player.hint`, `player.title`, `player.sound`, [menus, windows and bars](menus.md), particles and keys all work without it.
 
 ## two copies
 
@@ -96,11 +96,12 @@ an error in code that a message started never turns your mod off.
 | `canSend()` | if the server has the mod |
 | `name()`, `place()` | who and where the player is |
 | `ping()` | how long it takes to the server and back, in milliseconds |
-| `tell`, `hint`, `title`, `sound` | like the ones on [players](players-and-saving.md#players), only for this player |
+| `tell`, `hint`, `title`, `sound`, `draw` | like the ones on [players](players-and-saving.md#players), only for this player |
+| `setting("loud", true)` | a [setting](settings.md#on-a-server) every player has for themselves |
 
 `game.after` and `game.every` work in client code too, inside `onReceive` and `onTick`. they end when the player leaves the server. timers from `load` run on the server.
 
-only `onReceive` and `onTick` can be used directly in `load`, the rest has to be inside them.
+only `onReceive`, `onTick` and `setting` can be used directly in `load`, the rest has to be inside them.
 
 ## packets
 

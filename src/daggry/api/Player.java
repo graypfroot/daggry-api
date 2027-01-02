@@ -1,5 +1,7 @@
 package daggry.api;
 
+import java.util.function.Consumer;
+
 public interface Player extends Living {
     String uuid();
 
@@ -23,7 +25,33 @@ public interface Player extends Living {
 
     void title(String big, String small);
 
-    void sound(String sound);
+    void bar(String text, double part, String color);
+
+    void hideBar();
+
+    void draw(String where, String text);
+
+    void draw(String where, double part, String color);
+
+    void sound(String sound, double volume, double pitch);
+
+    void stopSound(String sound);
+
+    void music(String sound);
+
+    void stopMusic();
+
+    void open(Menu menu);
+
+    void open(Menu menu, Slots slots);
+
+    void open(String title, Slots slots);
+
+    boolean open(Window window);
+
+    boolean ask(String question, Consumer<String> answer);
+
+    void close();
 
     void give(String item, int count);
 
@@ -54,6 +82,8 @@ public interface Player extends Living {
     boolean sprinting();
 
     Data data();
+
+    Slots slots(String name, int size);
 
     default void title(String text) {
         title(text, "");
@@ -89,5 +119,9 @@ public interface Player extends Living {
 
     default boolean take(Thing item) {
         return take(item.id(), 1);
+    }
+
+    default void sound(String sound) {
+        sound(sound, 1, 1);
     }
 }

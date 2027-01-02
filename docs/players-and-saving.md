@@ -24,7 +24,11 @@ game.command("starter", e -> {
 | `tell("hi")` | a chat message only they see |
 | `hint("hi")` | short text above the hotbar |
 | `title("big", "small")` | big text in the middle of the screen |
-| `sound("entity.player.levelup")` | a sound only they hear |
+| `bar("Wave 3", 0.5, "red")`, `draw("hotbar", 0.5, "blue")` | [bars and text](menus.md#bars-and-text-on-the-screen) that stay |
+| `sound("entity.player.levelup")` | a sound only they hear, also [your own](sounds.md) |
+| `music("boss.ogg")`, `stopMusic()`, `stopSound("ding.ogg")` | [more about sounds](sounds.md) |
+| `open(menu)`, `ask("your name?", run)`, `close()` | [menus and windows](menus.md) |
+| `slots("backpack", 27)` | [a place for items](menus.md#a-backpack) |
 | `give("torch", 32)` | puts it in their inventory. what doesn't fit lands on the ground |
 | `count("torch")` | how many they have |
 | `take("torch", 5)` | takes five away. if they have less, it takes nothing and gives you `false` |
@@ -120,6 +124,8 @@ the second value when reading is what you get if nothing was saved.
 | `remove("coins")` | deletes it |
 | `names()` | every name that has something saved, in alphabetical order |
 
+items don't go in there, for those there are [slots](menus.md#a-backpack).
+
 there are no lists. use one name per thing instead and go through `names()`:
 
 ```java
@@ -143,7 +149,7 @@ only while a world is open. using it in `load`, or in `onStart` when the game st
 
 ### where it ends up
 
-`saves/<world>/daggry/<mod id>.json`, normal text you can open:
+`saves/<world>/daggry/<mod id>.json`, normal text you can open. `player.slots` and `game.slots` are in there too:
 
 ```json
 {
@@ -152,13 +158,22 @@ only while a world is open. using it in `load`, or in `onStart` when the game st
   },
   "world": {
     "spawned": true
+  },
+  "saved": {
+    "at": 24000
   }
 }
 ```
 
-it's written whenever minecraft saves the world: every few minutes, when you pause and when you leave. if the game gets killed you lose what changed since then, same as the world itself. it's in the world folder, so copying the world copies the data.
+it's written whenever minecraft saves the world: every few minutes, when you pause and when you leave. if the game gets killed you lose what changed since then, same as the world itself. it's in the world folder, so copying the world copies the data. what [blocks](machines.md#saving-things-in-a-block) remember is part of the world itself.
 
 close the world before you edit the file, or your changes get overwritten. if the file can't be read, it's kept as `<mod id>.json.broken-<number>`, the log says so and the mod starts empty.
+
+`saved` in there is when it was written, leave that in.
+
+a `<mod id>.json.new` next to it is from a save that couldn't finish, mostly because something else had the file open. the next start uses it if it's whole and the newer one. if it's older, it's put aside as `<mod id>.json.old-<number>`, and so is a `.json` it replaces. nothing with `.old` in the name is read again, delete it when everything is there.
+
+for a backup, put the whole world back. if you only put the `.json` back, delete the `.json.new` next to it.
 
 ## a full example
 

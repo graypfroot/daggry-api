@@ -8,4 +8,6 @@ public interface PlacedBlock extends Block {
     boolean powered();
 
     Data data();
+
+    Slots slots();
 }

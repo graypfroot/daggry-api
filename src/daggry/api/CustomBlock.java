@@ -27,9 +27,15 @@ public interface CustomBlock extends Block {
 
     CustomBlock sound(String sound);
 
-    CustomBlock drops(String item, int count);
+    CustomBlock sound(String when, String sound);
+
+    CustomBlock drops(String item, int least, int most);
 
     CustomBlock silkTouch();
+
+    CustomBlock fortune();
+
+    CustomBlock xp(int least, int most);
 
     CustomBlock fuel(double items);
 
@@ -50,6 +56,10 @@ public interface CustomBlock extends Block {
     CustomBlock power(int level);
 
     CustomBlock power(String state, int level);
+
+    CustomBlock slots(int size);
+
+    CustomBlock slots(Menu menu);
 
     CustomBlock onUse(Consumer<BlockUse> run);
 
@@ -73,8 +83,20 @@ public interface CustomBlock extends Block {
         return growsOn(block.id());
     }
 
+    default CustomBlock xp(int points) {
+        return xp(points, points);
+    }
+
     default CustomBlock drops(String item) {
-        return drops(item, 1);
+        return drops(item, 1, 1);
+    }
+
+    default CustomBlock drops(String item, int count) {
+        return drops(item, count, count);
+    }
+
+    default CustomBlock drops(Thing item, int least, int most) {
+        return drops(item.id(), least, most);
     }
 
     default CustomBlock drops(Thing item, int count) {

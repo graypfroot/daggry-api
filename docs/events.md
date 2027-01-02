@@ -124,7 +124,7 @@ timers you start in `load` run whenever a world is open. ones you start later ar
 game.onJoin(e -> game.run("give " + e.player().name() + " bread 1"));
 ```
 
-`game.run` runs any command as the server, with cheats. good for things the api can't do yet. it might run right after your code instead of immediately, so don't count on it on the next line.
+`game.run` runs any command as the server, with cheats. good for things the api can't do yet. nobody sees what the command answers. it might run right after your code instead of immediately, so don't count on it on the next line.
 
 ## when the game starts
 
@@ -152,7 +152,7 @@ prints `[your-mod] something happened`. good for checking if your code runs at a
 
 **variables don't last.** a normal variable in your mod is gone after a restart and after a live reload. use [data](players-and-saving.md#saving-data) for things that should stay.
 
-**errors turn the mod off.** if your code throws, the loader turns off that one mod and says where it broke. the rest keeps running. [more here](troubleshooting.md#your-mod-got-turned-off). errors from keys, messages and packets, and everything [on a server](multiplayer.md#errors-on-a-server), only skip what was going on.
+**errors turn the mod off.** if your code throws, the loader turns off that one mod and says where it broke. the rest keeps running. [more here](troubleshooting.md#your-mod-got-turned-off). errors from keys, messages, packets and windows, and everything [on a server](multiplayer.md#errors-on-a-server), only skip what was going on.
 
 ## using minecraft's own code
 

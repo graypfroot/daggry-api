@@ -62,8 +62,12 @@ the stairs look like the block, glow like it and need the same pickaxe. blocks f
 | `tool("pickaxe", "iron")` | which tool it needs to drop anything | no tool |
 | `light(7)` | how bright it is, 0 to 15 | 0 |
 | `sound("metal")` | the sound it makes | stone. grass for plants and crops, wood for torches |
-| `drops("diamond", 2)` | what it drops | itself |
+| `sound("step", "creak.ogg")` | one of its sounds, also [your own](sounds.md) | |
+| `drops("diamond", 2)` | [what it drops](#drops). `drops("diamond", 1, 3)` is 1 to 3 | itself |
 | `silkTouch()` | only drops itself with [silk touch](#silk-touch) | |
+| `fortune()` | drops [more with fortune](#fortune-and-xp) | |
+| `xp(3, 7)` | xp when it's mined, 0 to 1000 | none |
+| `slots(27)` | [keeps things in it](menus.md#a-block-with-slots) like a chest | |
 | `fuel(80)` | how many items one of these smelts in a furnace, 0 to 160 | no fuel, also with `like` |
 | `falls()` | falls down like sand | |
 | `slippery()` | like ice | |
@@ -138,7 +142,21 @@ game.block("loot_box").drops("diamond").drops("emerald", 3);
 
 without `drops` the block drops itself. once you use it, the block only drops what you list. call it again to add more, they all drop every time.
 
-for random drops use [onBlockBreak](events.md#when-a-block-gets-mined). fortune only does something for [crops](shapes.md#crops).
+`drops(ruby, 1, 3)` is another number each time, up to 99, and with `drops(ruby, 0, 1)` there's sometimes nothing. for something really rare use [onBlockBreak](events.md#when-a-block-gets-mined).
+
+### fortune and xp
+
+```java
+Item ruby = game.item("ruby");
+
+game.block("ruby_ore").like("diamond_ore").drops(ruby, 1, 2).fortune().xp(3, 7);
+```
+
+`fortune()` gives more of what's in `drops`, as much as it does for diamonds. [crops](shapes.md#crops) have it already.
+
+`xp(5)` is always 5. there's none with silk touch. use it together with `drops`, a block that drops itself gives xp every time someone places and mines it again.
+
+to find it in the ground there's [game.ore](ores.md).
 
 ### silk touch
 
@@ -155,7 +173,9 @@ with silk touch you get the block itself. without it you get what's in `drops`, 
 
 `like` already takes care of this most of the time. if you want another one, these all work: `stone`, `wood`, `glass`, `metal`, `wool`, `sand`, `gravel`, `grass`, `snow`, `copper`, `deepslate`, `bamboo`, `slime_block`, `honey_block`, `amethyst_block`, `nether_bricks`.
 
-there are more, about one for every kind of block in the game. a name that doesn't exist gets a line in the log and the block keeps its normal sound.
+there are more, about one for every kind of block in the game. a name that doesn't exist gets a line in the log and the block keeps its normal sound. if you have a `ding.ogg` and only forgot the `.ogg`, it's in the error list too.
+
+for your own files there's `sound("ding.ogg")`, and `sound("step", "creak.ogg")` for only one of them. see [sounds](sounds.md#blocks).
 
 ## falling, sliding, bouncing
 
@@ -196,6 +216,16 @@ game.onBlockBreak(e -> {
     if (e.block().is("stone")) e.player().tell("just stone");
 });
 ```
+
+a name with `#` is a [group](recipes.md#any-kind-of-planks), so this is every kind of log:
+
+```java
+game.onBlockBreak(e -> {
+    if (e.block().is("#logs") && e.player().holding().is("#axes")) e.player().hint("timber");
+});
+```
+
+blocks and items have their own groups, `#logs` and `#planks` are in both. the minecraft wiki lists them under block tags and item tags. one that doesn't exist is always `false`, and the log says so once. mobs have some too, like `mob.is("#skeletons")`.
 
 a block in the world can be asked for more than its name. the part in brackets is the same as in `/setblock`:
 

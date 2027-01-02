@@ -70,7 +70,7 @@ pictures are `.png` files in `mods/<mod id>/`. minecraft's own are 16x16. see-th
 game.item("sapphire").texture("gems/blue.png");
 ```
 
-no picture means the purple and black squares, or the picture of the one you copied with `like`. the log has the exact path it looked for. save a new picture while the game runs and it shows up by itself.
+it has to be a real png, renaming a jpg isn't enough. no picture means the purple and black squares, or the picture of the one you copied with `like`. the log has the exact path it looked for. save a new picture while the game runs and it shows up by itself.
 
 ## right click
 

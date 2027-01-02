@@ -35,6 +35,7 @@ all of them also give you `block`, `place` and `world`. and `e.block()` is this 
 | `state()`, `state("on")` | its [state](#states), and changing it |
 | `powered()` | if it gets redstone power |
 | `data()` | [things you saved](#saving-things-in-a-block) in it |
+| `slots()` | what's in its [slots](menus.md#a-block-with-slots) |
 | `is(lamp)`, `is("oak_door[open=true]")` | [which one](blocks.md#is-it-my-block) it is |
 
 you get the same from `world.block(place)`, for every place you want:
@@ -141,6 +142,8 @@ like `game.every`, but for each one that's placed somewhere. in seconds, 0.05 is
 
 it only runs while a player is close enough, same as furnaces and crops. it doesn't catch up when you come back. keep it short, somebody will place a hundred of them.
 
+it doesn't start over when somebody puts something in. in a machine with `every(5)` the first thing takes 0 to 5 seconds, all others 5.
+
 ## saving things in a block
 
 `e.block().data()` works like [the other data](players-and-saving.md#saving-data), but it belongs to this one block:
@@ -173,7 +176,7 @@ put cobblestone in, gravel comes out at the front, and what's left drops when yo
 
 it's saved with the world, and it moves along when a piston pushes the block. it's gone when the block is gone. a block with `falls` loses it when it falls.
 
-only your own blocks have this. for a chest or something else use `game.data()`.
+only your own blocks have this. for a chest or something else use `game.data()`. for a machine people can open and put things in, there are [slots](menus.md#a-block-with-slots).
 
 who placed it:
 
@@ -193,9 +196,9 @@ game.onBlockBreak(e -> {
 
 `onRemove` runs when it was mined, blown up, washed away, replaced by something else or when it starts to fall. not when a piston moves it and not when its state changes.
 
-the block isn't there anymore, but `state()` and `data()` still tell you how it was. it doesn't know who did it. if you need the player or want to stop it, use [onBlockBreak](events.md#when-a-block-gets-mined).
+the block isn't there anymore, but `state()`, `data()` and `slots()` still tell you how it was. it doesn't know who did it. if you need the player or want to stop it, use [onBlockBreak](events.md#when-a-block-gets-mined).
 
-`onPlace` is only for players. blocks that `world.set` or a command put there don't run it.
+`onPlace` is only for players. blocks that `world.set` or a command put there don't run it, and neither do ones that [grew in the world](ores.md).
 
 ## good to know
 

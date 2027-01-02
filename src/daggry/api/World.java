@@ -19,7 +19,7 @@ public interface World {
 
     void explode(Place place, double power, boolean breakBlocks);
 
-    void sound(Place place, String sound);
+    void sound(Place place, String sound, double volume, double pitch);
 
     void particles(Place place, String particle, int count);
 
@@ -59,5 +59,9 @@ public interface World {
 
     default void lightning(Place place) {
         spawn("lightning_bolt", place);
+    }
+
+    default void sound(Place place, String sound) {
+        sound(place, sound, 1, 1);
     }
 }

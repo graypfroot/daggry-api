@@ -57,7 +57,7 @@ for your own blocks it also has [states and data](machines.md#what-a-block-can-r
 | `explode(place, 4)` | an explosion. tnt is 4, a creeper 3 |
 | `explode(place, 4, false)` | one that leaves the blocks alone, but still hurts |
 | `lightning(place)` | lightning, with fire |
-| `sound(place, "block.note_block.bell")` | a sound everyone nearby hears |
+| `sound(place, "block.note_block.bell")` | a sound everyone nearby hears, also [your own](sounds.md), and with volume and pitch |
 | `particles(place, "heart", 10)` | ten hearts |
 | `time()`, `time(1000)` | time of day, 0 to 23999. 1000 is morning, 13000 is night |
 | `raining()`, `rain(true)` | the weather |

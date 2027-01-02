@@ -18,8 +18,12 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 - commands and recipes, also new and removed ones
 - names and pictures
 - every number of an item: stack size, damage, durability, food, fuel and so on. items people already have change too
-- what a block drops, and which tool it wants
-- what a block does: `every`, `onStep` and the others, `power`, `falls`, `slippery`, `bouncy`, `growsOn`. redstone next to a block only sees its new `power` when something there changes
+- what a block drops, its xp, and which tool it wants
+- what a block does: `every`, `onStep` and the others, `slots`, `power`, `falls`, `slippery`, `bouncy`, `growsOn`. redstone next to a block only sees its new `power` when something there changes
+- ores and plants, for chunks that are made from then on
+- menus, windows and bars. open ones close, what's in the slots stays [with its letter](menus.md#a-block-with-slots)
+- [your own sounds](sounds.md), also changed files
+- [settings](settings.md)
 - whole new mods, as long as they don't add items, blocks or keys
 
 ## what needs a restart
@@ -27,7 +31,7 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 - new items, blocks and keys
 - removed ones. they stay until then but don't do anything
 - an item's `like`
-- a block's `like`, `hardness`, `unbreakable`, `light` and `sound`
+- a block's `like`, `hardness`, `unbreakable`, `light` and `sound("metal")`. your own sounds don't need one
 - a block's `shape`, `states`, `walkThrough`, and adding or removing a `front`
 - a picture that gets its first see-through spot, or loses the last one
 - adding or removing the level in `tool("pickaxe", "iron")`

@@ -8,6 +8,22 @@ public interface Game {
 
     CustomBlock block(String id);
 
+    Ore ore(String block);
+
+    Plant plant(String block);
+
+    Menu menu(String title, String... rows);
+
+    Window window(String title);
+
+    Setting setting(String name, boolean normal);
+
+    Setting setting(String name, int normal);
+
+    Setting setting(String name, double normal);
+
+    Setting setting(String name, String normal);
+
     Recipe craft(String item, int count);
 
     void smelt(String from, String to);
@@ -21,6 +37,8 @@ public interface Game {
     Command command(String words, Consumer<CommandUse> run);
 
     Key key(String id, String key, Consumer<KeyUse> run);
+
+    void subtitle(String sound, String text);
 
     Client client();
 
@@ -86,6 +104,8 @@ public interface Game {
 
     Data data(String uuid);
 
+    Slots slots(String name, int size);
+
     void log(String text);
 
     default Recipe craft(String item) {
@@ -138,5 +158,13 @@ public interface Game {
 
     default Recipe smith(Thing item) {
         return smith(item.id());
+    }
+
+    default Ore ore(Block block) {
+        return ore(block.id());
+    }
+
+    default Plant plant(Block block) {
+        return plant(block.id());
     }
 }

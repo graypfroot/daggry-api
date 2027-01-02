@@ -50,8 +50,11 @@ now leave the game running, change `hi` to something else and save the file. aft
 | `@Mod("hello")` | the mod id. only `a-z`, `0-9`, `-` and `_` |
 | `class Hello` | call it what you want. if you write `public class`, java wants the file to have the same name |
 | `void load(Game game)` | runs once, before minecraft starts. set everything up in here |
+| `e -> e.tell("hi")` | code for later, here for when someone types the command. `e` knows who it was and what happened. more than one line goes in `{ }` |
 
 **pick an id and keep it.** items, blocks and saved data all belong to it. change the id and worlds that used the old one lose those things.
+
+most of the code on the other pages leaves out the class and only shows what goes inside `load`. copy it in below what's there, and leave out lines you already have, like `Item ruby = ...`.
 
 items, blocks, recipes, commands and keys can only be made inside `load`. the code you pass to things like `onUse` runs later, when it actually happens.
 
@@ -64,9 +67,11 @@ your game directory
   mods
     Hello.java
     RubyMod.java
-    ruby                  pictures for the mod with the id "ruby"
+    ruby                  pictures and sounds for the mod with the id "ruby"
       ruby.png
       ruby_block.png
+      ding.ogg
+    ruby.txt              its settings, if it has any
   .daggry                 compiled mods, the loader makes this
   saves
     New World
@@ -145,4 +150,4 @@ if your minecraft folder isn't in the normal place, add it: `java Build.java D:\
 
 ## next
 
-[items](items.md) and [blocks](blocks.md) if you want to add things, [commands](commands.md) if you want to do things.
+[items](items.md) and [blocks](blocks.md) if you want to add things, [commands](commands.md) if you want to do things. or start with one of the [examples](README.md#examples) and change it.
