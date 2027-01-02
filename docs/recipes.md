@@ -1,6 +1,6 @@
 # recipes
 
-crafting table, furnaces, campfire and smithing table. crafting and furnace ones show up in the recipe book, once you've had one of the ingredients.
+crafting table, furnaces, campfire, smithing table and stonecutter. crafting and furnace ones show up in the recipe book, once you've had one of the ingredients.
 
 ## with a shape
 
@@ -80,6 +80,34 @@ game.smith(sword).from("diamond_sword").from(ruby);
 ```
 
 first what you upgrade, then what it costs. enchantments and damage stay on it. no template needed, that slot stays empty.
+
+## stonecutter
+
+```java
+CustomBlock marble = game.block("marble");
+CustomBlock slab = game.block("marble_slab").like(marble).shape("slab");
+
+game.cut(slab, 2).from(marble);
+```
+
+one thing in, so `from` once. one block makes two slabs, one of everything else. minecraft's own are for stone, but anything works.
+
+minecraft's crafting recipes for shapes, to copy:
+
+| | makes | |
+|-|-|-|
+| slab | 6 | `"bbb"` |
+| stairs | 4 | `"b  "`, `"bb "`, `"bbb"` |
+| wall | 6 | `"bbb"`, `"bbb"` |
+| fence | 3 | `"bsb"`, `"bsb"` with sticks |
+| fence gate | 1 | `"sbs"`, `"sbs"` with sticks |
+| door | 3 | `"bb"`, `"bb"`, `"bb"` |
+| trapdoor | 2 | `"bbb"`, `"bbb"` |
+| pane | 16 | `"bbb"`, `"bbb"` |
+| carpet | 3 | `"bb"` |
+| pressure plate | 1 | `"bb"` |
+| button | 1 | `"b"` |
+| ladder | 3 | `"s s"`, `"sss"`, `"s s"` |
 
 ## there and back
 

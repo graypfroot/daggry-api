@@ -18,7 +18,9 @@ class Gems {
 
 picture at `mods/gems/ruby_block.png`. you also get the item for placing it, in the creative menu under building blocks.
 
-ids work the same as for [items](items.md#the-id). blocks are always a full cube.
+ids work the same as for [items](items.md#the-id).
+
+that's a full block. for stairs, doors, flowers and everything else there's [shape](shapes.md), and [lamps, traps and machines](machines.md) is about blocks that do something.
 
 ## like
 
@@ -28,11 +30,21 @@ ids work the same as for [items](items.md#the-id). blocks are always a full cube
 - which tool it needs
 - sound, light and map color
 - slipperiness, walking speed and jump height on it
-- whether lava sets it on fire
+- whether lava starts a fire next to it. the block itself doesn't burn down
 
 it doesn't copy the picture, the shape, the drops or anything the block does. `like("chest")` is not a chest.
 
-anything you set yourself wins over `like`, no matter which one comes first. it only takes minecraft's blocks, not ones from mods.
+anything you set yourself wins over `like`, no matter which one comes first.
+
+it takes your own blocks too. that one also brings its picture, as long as the new block has none:
+
+```java
+CustomBlock ruby = game.block("ruby_block").like("diamond_block").light(7);
+
+game.block("ruby_stairs").like(ruby).shape("stairs");
+```
+
+the stairs look like the block, glow like it and need the same pickaxe. blocks from other mods don't work.
 
 ## settings
 
@@ -41,16 +53,52 @@ anything you set yourself wins over `like`, no matter which one comes first. it 
 | `name("Block of Ruby")` | the name players see | made from the id |
 | `texture("file.png")` | one picture for every side | `<block>.png` |
 | `texture("top.png", "side.png", "bottom.png")` | different top, sides and bottom | |
-| `like("stone")` | copies a minecraft block | |
-| `hardness(3)` | how long it takes to mine | 1.5, same as stone |
+| `front("file.png")` | a front that [looks at whoever places it](#a-front) | |
+| `shape("stairs")` | [another shape](shapes.md) | a full block |
+| `like("stone")` | copies a block | |
+| `hardness(3)` | how long it takes to mine | 1.5, same as stone. 0 for plants, crops and torches |
+| `unbreakable()` | only creative players can break it | |
 | `tool("pickaxe")` | which tool is faster | no tool |
 | `tool("pickaxe", "iron")` | which tool it needs to drop anything | no tool |
 | `light(7)` | how bright it is, 0 to 15 | 0 |
-| `sound("metal")` | the sound it makes | stone |
+| `sound("metal")` | the sound it makes | stone. grass for plants and crops, wood for torches |
 | `drops("diamond", 2)` | what it drops | itself |
+| `silkTouch()` | only drops itself with [silk touch](#silk-touch) | |
 | `fuel(80)` | how many items one of these smelts in a furnace, 0 to 160 | no fuel, also with `like` |
+| `falls()` | falls down like sand | |
+| `slippery()` | like ice | |
+| `bouncy()` | like slime, without fall damage | |
+| `walkThrough()` | looks solid but isn't | |
 
 "if you leave it out" is without `like`. with it, you get whatever that block has.
+
+## pictures
+
+pictures work like the ones for [items](items.md#pictures). 16x16 is normal.
+
+see-through parts work, half see-through ones too. so glass is just a picture with holes:
+
+```java
+game.block("mint_glass").like("glass");
+```
+
+two of them next to each other don't show the faces in between, and light goes through.
+
+no picture means the purple and black squares, or the picture of the one in `like`.
+
+the inventory shows the block itself. for another picture there, put `ruby_block_item.png` next to it.
+
+### a front
+
+```java
+game.block("oven")
+    .texture("oven_top.png", "oven_side.png", "oven_top.png")
+    .front("oven_front.png");
+```
+
+the front looks at the player who places it, like a furnace. only full blocks can have one.
+
+in events `e.place()` looks the same way as the front, so `e.place().ahead(1)` is the spot in front of it.
 
 ## hardness
 
@@ -64,7 +112,7 @@ some of minecraft's own, to compare:
 | iron block | 5 |
 | obsidian | 50 |
 
-`0` breaks instantly. it also decides how well the block survives explosions, so `hardness(50)` is hard to blow up too. there's no way to make a block unbreakable.
+`0` breaks instantly. it also decides how well the block survives explosions, so `hardness(50)` is hard to blow up too. with `unbreakable()` nothing gets through, also no explosion and no piston.
 
 ## tools
 
@@ -90,13 +138,37 @@ game.block("loot_box").drops("diamond").drops("emerald", 3);
 
 without `drops` the block drops itself. once you use it, the block only drops what you list. call it again to add more, they all drop every time.
 
-fortune and silk touch don't change anything on custom blocks yet. for random drops use [onBlockBreak](events.md#when-a-block-gets-mined).
+for random drops use [onBlockBreak](events.md#when-a-block-gets-mined). fortune only does something for [crops](shapes.md#crops).
+
+### silk touch
+
+```java
+Item ruby = game.item("ruby");
+
+game.block("mint_glass").like("glass").silkTouch();
+game.block("ruby_ore").like("diamond_ore").drops(ruby).silkTouch();
+```
+
+with silk touch you get the block itself. without it you get what's in `drops`, and nothing if there is no `drops`.
 
 ## sounds
 
 `like` already takes care of this most of the time. if you want another one, these all work: `stone`, `wood`, `glass`, `metal`, `wool`, `sand`, `gravel`, `grass`, `snow`, `copper`, `deepslate`, `bamboo`, `slime_block`, `honey_block`, `amethyst_block`, `nether_bricks`.
 
 there are more, about one for every kind of block in the game. a name that doesn't exist gets a line in the log and the block keeps its normal sound.
+
+## falling, sliding, bouncing
+
+```java
+game.block("loose_bricks").like("bricks").falls();
+game.block("soap").like("bone_block").slippery();
+game.block("trampoline").like("black_wool").bouncy();
+game.block("secret_wall").like("stone_bricks").walkThrough();
+```
+
+- `falls` works for full blocks, pillars, slabs and carpets
+- `slippery` and `bouncy` work for full blocks, pillars, slabs and stairs. a slab on the floor isn't slippery, minecraft looks at the block under it
+- you can walk through a `walkThrough` block, fall through it and shoot through it. you still see it and can mine it. light goes through too
 
 ## right click
 
@@ -108,7 +180,9 @@ game.block("bell_box").like("oak_planks").onUse(e -> {
 });
 ```
 
-a block with `onUse` uses up the click, so you have to sneak to place something against it. same as a crafting table.
+a block with `onUse` uses up the click, so you have to sneak to place something against it. same as a crafting table. doors, gates, trapdoors and buttons still do their normal thing after it.
+
+there's more a block can react to, like steps and redstone, see [lamps, traps and machines](machines.md).
 
 ## is it my block
 
@@ -122,6 +196,16 @@ game.onBlockBreak(e -> {
     if (e.block().is("stone")) e.player().tell("just stone");
 });
 ```
+
+a block in the world can be asked for more than its name. the part in brackets is the same as in `/setblock`:
+
+```java
+game.onBlockClick(e -> {
+    if (e.block().is("oak_door[open=true]")) e.player().tell("close it behind you");
+});
+```
+
+what you leave out doesn't matter, so that's every open oak door, no matter where it faces. a word that block doesn't have is an error.
 
 ## before you delete a block
 

@@ -62,6 +62,8 @@ game.command("hub", e -> {
 }).cheats();
 ```
 
+pick a spot with ground under it, 100 is high up. f3 shows where you are.
+
 | | |
 |-|-|
 | `new Place(world, x, y, z)` | looking south, straight ahead |

@@ -19,6 +19,7 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 - names and pictures
 - every number of an item: stack size, damage, durability, food, fuel and so on. items people already have change too
 - what a block drops, and which tool it wants
+- what a block does: `every`, `onStep` and the others, `power`, `falls`, `slippery`, `bouncy`, `growsOn`. redstone next to a block only sees its new `power` when something there changes
 - whole new mods, as long as they don't add items, blocks or keys
 
 ## what needs a restart
@@ -26,8 +27,12 @@ in a world, the chat tells you how it went. on the title screen, errors show up 
 - new items, blocks and keys
 - removed ones. they stay until then but don't do anything
 - an item's `like`
-- a block's `like`, `hardness`, `light` and `sound`
+- a block's `like`, `hardness`, `unbreakable`, `light` and `sound`
+- a block's `shape`, `states`, `walkThrough`, and adding or removing a `front`
+- a picture that gets its first see-through spot, or loses the last one
 - adding or removing the level in `tool("pickaxe", "iron")`
+- adding or removing `tool` on a block that's `like` something that needs one
+- turning a button, pressure plate, door, trapdoor or gate from [wood to not wood](shapes.md#wood-or-not)
 - the key a key bind starts on. you don't get a message for this one
 
 minecraft makes its list of items and blocks once, when it starts. that's why.

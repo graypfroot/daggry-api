@@ -1,9 +1,5 @@
 package daggry.api;
 
-public interface BlockUse {
-    Block block();
-
+public interface BlockUse extends BlockEvent {
     Player player();
-
-    Place place();
 }

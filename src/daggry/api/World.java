@@ -5,7 +5,7 @@ import java.util.List;
 public interface World {
     String name();
 
-    Block block(Place place);
+    PlacedBlock block(Place place);
 
     Look look(Place from, double distance);
 

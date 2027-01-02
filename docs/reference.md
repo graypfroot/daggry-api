@@ -21,6 +21,8 @@ what `load` gives you.
 | `void smelt(String or Thing from, String or Thing to)` | furnace and blast furnace |
 | `void cook(String or Thing from, String or Thing to)` | furnace, smoker and campfire |
 | `Recipe smith(String or Thing item)` | smithing table, needs `from` twice |
+| `Recipe cut(String or Thing item)` | stonecutter, needs `from` once |
+| `Recipe cut(String or Thing item, int count)` | makes `count` |
 | `Command command(String words, run)` | makes a command, `run` gets a `CommandUse` |
 | `Key key(String id, String key, run)` | makes a key bind, `run` gets a `KeyUse` |
 | `Client client()` | the part that runs in the player's game, see [messages](messages.md) |
@@ -128,7 +130,7 @@ what `load` gives you.
 
 ## Block
 
-any block, also minecraft's own. has `id` and `is` from `Thing`.
+any kind of block, also minecraft's own. has `id` and `is` from `Thing`.
 
 ## CustomBlock
 
@@ -139,51 +141,105 @@ has everything from `Block`, plus:
 | `CustomBlock name(String name)` | the name players see |
 | `CustomBlock texture(String file)` | one picture for all sides |
 | `CustomBlock texture(String top, String sides, String bottom)` | different ones |
-| `CustomBlock like(String block)` | copies how one of minecraft's blocks feels |
+| `CustomBlock front(String file)` | a front that looks at whoever places it |
+| `CustomBlock shape(String shape)` | [another shape](shapes.md#all-shapes) |
+| `CustomBlock like(String or Block block)` | copies how a block feels, minecraft's or your own |
 | `CustomBlock hardness(double hardness)` | 0 or more, normally 1.5 |
+| `CustomBlock unbreakable()` | can't be mined or blown up |
 | `CustomBlock tool(String tool)` | `pickaxe`, `axe`, `shovel` or `hoe` is faster |
 | `CustomBlock tool(String tool, String level)` | needed to drop anything. `wood`, `stone`, `iron` or `diamond` |
 | `CustomBlock light(int level)` | 0 to 15 |
 | `CustomBlock sound(String sound)` | like `metal` |
 | `CustomBlock drops(String or Thing item)` | drops this instead of itself. call it again for more |
 | `CustomBlock drops(String or Thing item, int count)` | drops several |
+| `CustomBlock silkTouch()` | only drops itself with silk touch |
 | `CustomBlock fuel(double items)` | how many items one smelts, 0 to 160 |
+| `CustomBlock falls()` | falls like sand |
+| `CustomBlock slippery()` | like ice |
+| `CustomBlock bouncy()` | like slime |
+| `CustomBlock walkThrough()` | looks solid but isn't |
+| `CustomBlock growsOn(String... blocks)` | what a plant can stand on, groups like `#sand` work too |
+| `CustomBlock growsOn(Block block)` | the same with one of your own |
+
+[lamps, traps and machines](machines.md):
+
+| method | |
+|-|-|
+| `CustomBlock states(String... names)` | 2 to 16 states it can switch between, the first is how it starts |
+| `CustomBlock light(String state, int level)` | light of one state |
+| `CustomBlock power(int level)` | gives redstone power, 0 to 15 |
+| `CustomBlock power(String state, int level)` | power of one state |
 | `CustomBlock onUse(run)` | right click, `run` gets a `BlockUse` |
+| `CustomBlock onPlace(run)` | a player places it, `run` gets a `BlockPlace` |
+| `CustomBlock onRemove(run)` | it's gone, no matter how, `run` gets a `BlockEvent` |
+| `CustomBlock onStep(run)` | someone steps on it or into it, `run` gets a `BlockStep` |
+| `CustomBlock onStep(double seconds, run)` | the same, and again while they stay |
+| `CustomBlock onPower(run)` | redstone power on or off, `run` gets a `BlockEvent` |
+| `CustomBlock every(double seconds, run)` | again and again for each placed one, `run` gets a `BlockEvent` |
+
+## PlacedBlock
+
+one block in a world. you get it from events, `world.block` and `look.block`. has `id` and `is` from `Thing`, and `is` also takes `"oak_door[open=true]"`.
+
+| method | |
+|-|-|
+| `String state()` | the state it's in, empty if it has none |
+| `void state(String state)` | changes it, only for your own blocks |
+| `boolean powered()` | if it gets redstone power |
+| `Data data()` | what you saved in it, only for your own blocks |
+
+## BlockEvent
+
+every event with a block has these.
+
+| method | |
+|-|-|
+| `PlacedBlock block()` | the block |
+| `Place place()` | where it is |
+| `World world()` | the world it's in |
 
 ## BlockUse
 
+has everything from `BlockEvent`, plus:
+
 | method | |
 |-|-|
-| `Block block()` | the block |
 | `Player player()` | who clicked it |
-| `Place place()` | where it is |
+
+## BlockStep
+
+has everything from `BlockEvent`, plus:
+
+| method | |
+|-|-|
+| `Living living()` | who stepped on it, a `Mob` or a `Player` |
 
 ## BlockBreak
 
+has everything from `BlockEvent`, plus:
+
 | method | |
 |-|-|
-| `Block block()` | the block that was mined |
 | `Player player()` | who mined it |
-| `Place place()` | where it was |
 | `void cancel()` | the block stays |
 | `void drop(String or Thing item)` | drops one extra |
 | `void drop(String or Thing item, int count)` | drops several extra |
 
 ## BlockPlace
 
+has everything from `BlockEvent`, plus:
+
 | method | |
 |-|-|
-| `Block block()` | the block |
 | `Player player()` | the player |
-| `Place place()` | where it is |
 
 ## BlockClick
 
+has everything from `BlockEvent`, plus:
+
 | method | |
 |-|-|
-| `Block block()` | the block |
 | `Player player()` | the player |
-| `Place place()` | where it is |
 | `void cancel()` | stops it |
 
 ## MobKill
@@ -378,7 +434,7 @@ has `id` and `is` from `Thing`, plus:
 |-|-|
 | `Place hit()` | the exact spot, or the end if there was nothing |
 | `Place place()` | where the block, mob or player is |
-| `Block block()` | the block, or air |
+| `PlacedBlock block()` | the block, or air |
 | `Living living()` | the mob or player, or `null` |
 | `Mob mob()` | the mob, or `null` |
 | `Player player()` | the player, or `null` |
@@ -472,9 +528,9 @@ has everything from `Living`, plus:
 | method | |
 |-|-|
 | `String name()` | like `minecraft:overworld` |
-| `Block block(Place place)` | the block there |
+| `PlacedBlock block(Place place)` | the block there |
 | `Look look(Place from, double distance)` | what's in the direction of the place |
-| `void set(Place place, String or Thing block)` | puts a block there |
+| `void set(Place place, String or Thing block)` | puts a block there, `"oak_stairs[facing=east]"` works too |
 | `void mine(Place place)` | breaks it with drops |
 | `Mob spawn(String mob, Place place)` | spawns it |
 | `void drop(Place place, String or Thing item)` | drops one |

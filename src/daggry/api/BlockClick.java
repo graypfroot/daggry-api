@@ -1,11 +1,7 @@
 package daggry.api;
 
-public interface BlockClick {
-    Block block();
-
+public interface BlockClick extends BlockEvent {
     Player player();
-
-    Place place();
 
     void cancel();
 }

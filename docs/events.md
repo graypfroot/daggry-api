@@ -6,9 +6,9 @@ code that runs when something happens.
 
 | | runs when | you get |
 |-|-|-|
-| `onBlockBreak` | a player mines a block | `block` `player` `place` `drop` `cancel` |
-| `onBlockPlace` | a player places a block | `block` `player` `place` |
-| `onBlockClick` | a player right clicks any block | `block` `player` `place` `cancel` |
+| `onBlockBreak` | a player mines a block | `block` `player` `place` `world` `drop` `cancel` |
+| `onBlockPlace` | a player places a block | `block` `player` `place` `world` |
+| `onBlockClick` | a player right clicks any block | `block` `player` `place` `world` `cancel` |
 | `onMobKill` | a player kills a mob, also with a bow, or when it burns or falls to death right after their hit | `mob` `player` `cause` `drop` |
 | `onMobDeath` | a mob dies, also without a player. a creeper that blows itself up doesn't count | `mob` `cause` `drop` |
 | `onMobHit` | a player is about to hurt a mob | `mob` `player` `damage` `cancel` |
@@ -49,6 +49,7 @@ that's a 1 in 10 chance for three gold nuggets from gravel.
 - it runs for every block, so check `is` first and get out early
 - it only runs when a player mines something. explosions, pistons and water don't count
 - it also runs in creative, and with the wrong tool
+- a door or a tall plant counts once, `place` is the half they mined. same with the click in `onBlockClick`
 - with `cancel()` the block stays. to put something else there, cancel it and then `set` the new block
 
 ## damage
@@ -85,6 +86,8 @@ game.onBlockClick(e -> {
 ```
 
 this runs for every block, minecraft's too. for your own blocks, [onUse](blocks.md#right-click) is easier.
+
+blocks of yours can also react to steps, redstone and time, see [lamps, traps and machines](machines.md).
 
 ## timers
 

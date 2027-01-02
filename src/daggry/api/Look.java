@@ -5,7 +5,7 @@ public interface Look {
 
     Place hit();
 
-    Block block();
+    PlacedBlock block();
 
     Living living();
 

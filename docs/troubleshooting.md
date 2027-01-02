@@ -33,6 +33,13 @@
 | `needs like("iron_pickaxe") or another pickaxe...` | that method only works on tools or armor, so copy one first |
 | `can't stack because it has durability` | take out `stackSize` |
 | `needs food() or drink(), you can't eat it yet` | `onEat`, `eatTime`, `alwaysEat` and `leftover` are for [food](food.md) |
+| `shape has to be one of ...` | [these](shapes.md#all-shapes), all lowercase |
+| `can't have ... with shape("...")` | that setting only works for other shapes, the message says which method |
+| `needs shape("plant")...for growsOn()` | only [plants](shapes.md#plants) grow on something |
+| `has no state called ...` | a typo in `light`, `power` or `state` |
+| `has no states` | the block needs `states("off", "on")` first |
+| `cannot find symbol` with `method state` and `CustomBlock` | that's the kind of block, not one in the world. use `e.block()` or `world.block(place)` |
+| `cannot find symbol` with `method player()` and `BlockStep` | mobs step on it too. [this is how](machines.md#steps) you get the player |
 | `makes 2, but it can't stack` | tools and armor can only be crafted one at a time |
 | `this java has no compiler` | the installation uses another java. set it back to the one minecraft comes with |
 
@@ -57,6 +64,8 @@ the usual ones:
 | `only works in client code`, `only works in server code` | see [two copies](messages.md#two-copies) |
 | `can't send "...", there's no client.onReceive for it` or `game.onReceive` | the name in `send` has to match the one in `onReceive` |
 | `maybe they have another version`, `maybe it has another version` | that player's file isn't the same as the server's |
+| `data() only works on blocks from this mod` | for other blocks save it in `game.data()` |
+| `does not have property`, `does not accept` | a wrong word in the brackets of `"oak_stairs[facing=east]"` |
 | `no world called ...` | use `overworld`, `the_nether` or `the_end` |
 | `NullPointerException` | something was `null`. often a `place("home", null)` that wasn't saved yet |
 
@@ -68,6 +77,10 @@ the usual ones:
 | a recipe is missing | the log says `skipped the recipe for ...` and which name is wrong |
 | a command is missing | `skipped /...` in the log, something else has that name |
 | armor looks like the one you copied | the log says what's wrong with the `wornTexture` picture |
+| you look through the world next to a block | its picture has see-through spots and the game wasn't restarted since |
+| dark under your glass, only on a server | the picture folder is missing there |
+| a plant pops off right away | it can't stand on that, see [growsOn](shapes.md#plants) |
+| a machine stands still | nobody is close, or it doesn't have the right `state` |
 | a block drops nothing | it needs a better tool, see [tools](blocks.md#tools) |
 | the key does nothing | look in controls if it's bound, and on a server if it has the mod |
 
@@ -76,10 +89,10 @@ the usual ones:
 | message | fix |
 |-|-|
 | `a server needs a jdk and not a jre` | install a jdk, java 25 for minecraft 26.4.1 |
-| `this server needs these in your mods folder` | [get those files](multiplayer.md#who-needs-what) from whoever runs the server |
-| `yours is another version` | your file has other items or blocks than the server's |
+| `this server needs these in your mods folder` | [get those files](multiplayer.md#who-needs-what) from whoever runs the server. if it says yours has an error with `cannot find symbol`, get the newest loader or dagbric |
+| `yours is another version` | your file has other items or blocks than the server's, or one of them has another `shape`, `states`, `front` or `walkThrough` |
 | `this server has another version of ...` | you can play, but pictures or tooltips may be wrong |
-| `this server needs the newest daggry-loader or dagbric` | you joined without one, or the server is behind [a proxy](multiplayer.md#proxies) |
+| `this server needs the newest daggry-loader or dagbric` | you joined without one or with an old one, or the server is behind [a proxy](multiplayer.md#proxies) |
 | `you have a lot more or a lot fewer blocks` | take out mods the server doesn't have |
 
 ## minecraft crashed
@@ -109,4 +122,4 @@ the loader keeps track of this in `daggry.txt` in the world. if you open the wor
 
 ## starting over
 
-delete `.daggry` in the game directory while the game is closed. it only has compiled mods in it. it won't fix much, but it can't hurt.
+delete `.daggry` in the game directory while the game is closed. it only has compiled mods in it. it rarely fixes anything, but it can't hurt.

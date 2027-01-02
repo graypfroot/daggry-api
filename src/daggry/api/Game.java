@@ -14,6 +14,8 @@ public interface Game {
 
     void cook(String from, String to);
 
+    Recipe cut(String item, int count);
+
     Recipe smith(String item);
 
     Command command(String words, Consumer<CommandUse> run);
@@ -120,6 +122,18 @@ public interface Game {
 
     default void cook(Thing from, Thing to) {
         cook(from.id(), to.id());
+    }
+
+    default Recipe cut(String item) {
+        return cut(item, 1);
+    }
+
+    default Recipe cut(Thing item, int count) {
+        return cut(item.id(), count);
+    }
+
+    default Recipe cut(Thing item) {
+        return cut(item.id(), 1);
     }
 
     default Recipe smith(Thing item) {

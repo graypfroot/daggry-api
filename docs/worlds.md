@@ -29,9 +29,24 @@ game.command("hole", e -> {
 |-|-|
 | `block(place)` | the block there, `air` if it's empty |
 | `set(place, "stone")` | puts a block there, also your own ones |
+| `set(place, "oak_stairs[facing=east]")` | one that looks a certain way, with the same words as in `/setblock` |
 | `mine(place)` | breaks it and drops its stuff. works on everything, also bedrock |
 
 these only look at the position in the [place](players-and-saving.md#places), not at the world in it. above and below the world, `block` gives you `void_air`.
+
+`set` places a whole door, and fences connect to what's next to them. a flower without ground under it stays until something next to it changes, a tall plant pops off right away.
+
+the block you get knows more than its name:
+
+```java
+game.command("where_to", e -> {
+    PlacedBlock block = e.player().world().block(e.player().place());
+    if (block.is("powered_rail[powered=true]")) e.tell("full speed");
+    else if (block.powered()) e.tell("there's redstone");
+});
+```
+
+for your own blocks it also has [states and data](machines.md#what-a-block-can-react-to).
 
 ## things you can do
 

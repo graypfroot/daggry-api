@@ -31,7 +31,7 @@ mods only the player has are fine. their items don't show up in the creative men
 you need minecraft 26.4.1's `server.jar` and a java 25 **jdk**. a jre can't compile mods, and the server says so if you use one.
 
 1. put `daggry-loader.jar` from the [releases](https://github.com/graypfroot/daggry-loader/releases/latest) next to `server.jar`
-2. make a folder called `mods` there and put your mods in it
+2. make a folder called `mods` there and put your mods in it, with the picture folders
 3. start it with the loader instead of the server:
 
 ```
@@ -40,13 +40,15 @@ java -jar daggry-loader.jar nogui
 
 memory settings go in front like always, `java -Xmx4G -jar daggry-loader.jar nogui`.
 
-on a fabric server, put the [dagbric](https://github.com/graypfroot/dagbric) jar for your version and your mods in `mods`. you need a jdk for that too: java 25 for 26.4.1, java 21 for 1.21.1, java 17 for 1.20.1.
+on a fabric server, put the [dagbric](https://github.com/graypfroot/dagbric) jar for your version and your mods with their picture folders in `mods`. you need a jdk for that too: java 25 for 26.4.1, java 21 for 1.21.1, java 17 for 1.20.1.
 
 if a mod with items or blocks is missing, or doesn't compile, the server doesn't start. that way those blocks don't disappear from the world. it tells you what to do.
 
 ## different files
 
 numbers like damage and durability come from each player's own file, the server's are the ones that count. with an old file the tooltips are wrong and they mine at the old speed. they're told when they join.
+
+if a block has another `shape`, other `states`, or a `front` or `walkThrough` in only one of the files, they can't join until they have the same one.
 
 ## the settings
 
@@ -73,7 +75,7 @@ for operators and the console. in your own world, only for you.
 
 saving a file only changes it right away when you're alone in your world. on a server, or with guests, you get a message that it changed and `/daggry reload` loads it. if the new version has an error, the old one keeps running.
 
-players who have the mod too keep their old version until they replace the file. messages that don't fit anymore are skipped, and the log says so once. if items or blocks changed, they're told when they join.
+players who have the mod too keep their old version until they replace the file. messages that don't fit anymore are skipped, and the log says so once. if items or blocks changed, they're told when they join. new ones, or another `shape`, `states`, `front` or `walkThrough`, only count after the server restarted. from then on players need the new file, until then the old one fits.
 
 on someone else's server, your own changes load after you leave.
 
